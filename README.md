@@ -1,1 +1,3 @@
-Surement un jeu de hasard à la Buckshot Roulette
+Un jeu inspiré par le jeu "Backshot Roulette"
+Projet NSI Terminale, groupe de 5:
+ - Maître de projet: Mathis G-B
