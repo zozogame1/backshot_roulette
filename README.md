@@ -1,1 +1,1 @@
-Roulette russe ? Ou même slot machine
+Surement un jeu de hasard à la Buckshot Roulette
