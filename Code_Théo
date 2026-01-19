@@ -34,7 +34,8 @@ class tir_control:
         self.b = random.randint(9, 12)
         self.vb = int(self.b * ((random.randrange(40, 80, 10))/100))
         self.bb = self.b - self.vb
-    
+        self.bd = self.vb
+
     def ordre_balles(self):
         b = self.b
         vb = self.vb
@@ -73,9 +74,10 @@ r1 = tir_control()
 j1 = Player()
 ordre_balles = r1.ordre_balles()
 duree_round = r1.b
+tirs_en_face = r1.bd
 
-surf = pygame.display.set_mode((192,108))
 vivant = True
+surf = pygame.display.set_mode((192,108))
 clock=pygame.time.Clock()
 
 
@@ -95,10 +97,15 @@ def game_control():
     if y == "scie utilisée":
         n = 2
     choix_tir = int(input("Tapez 1 pour vous tirer dessus, 2 pour tirer en face"))
+    print(r1.bd)
     for i in range(n):
         k = tir(choix_tir)
         if k == "perdu":
-            print("FIN")
+            j1.v -= 1
+            print(j1.v)
+            if j1.v == 0:
+                print("FIN")
+                return "FIN"
 
 def tir(choix_tir):
     if choix_tir == 1:
@@ -109,15 +116,18 @@ def tir(choix_tir):
             r1.retirer_balles(0, 1)
         del ordre_balles[0]
         return "vivant"
-    elif choix_tir == 2:
+    elif choix_tir == 2 and r1.bd > 0:
         if ordre_balles[0] == 1:
             r1.retirer_balles(1, 0)
+            r1.bd -= 1
         else:
             r1.retirer_balles(0, 1)
+            r1.bd -= 1
         del ordre_balles[0]
         return "vivant"
     else:
-        return "erreur"
+        choix_tir = int(input("Il faut refaire"))
+        tir(choix_tir)
     
 def utiliser_item(item):
     if item == "cigarette":
@@ -176,5 +186,7 @@ while vivant :
             run = False
     clock.tick(60)
     surf.fill((0,0,0))
-    game_control()
+    x = game_control()
+    if x == "FIN":
+        vivant = False
 pygame.quit()
