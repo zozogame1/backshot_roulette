@@ -1,2 +1,13 @@
-Faire une fenêtre de jeu
-Faire les assets
+﻿1. Faire une fenetre de jeu
+2. Faire les fonctions basiques (fonctions random, choix de l'utilisateur -> Objet/actions)
+2.5 . Faire les assets, placeholders utilisé en attendant (en parallèle)
+3. Transferer le code du terminal vers la fenêtre
+4. Système d'inventaire
+5. Ajouter de la vrai interactivité
+6. Rajouter des sons
+
+EXTRAS:
+- Menu principal
+- Menu option
+
+--LE PLANNING N'EST PAS DEFINITIF EST VA SUREMENT AVOIR DES CHOSES RAJOUTEES/SUPRIMMES--
