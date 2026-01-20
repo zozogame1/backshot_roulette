@@ -91,12 +91,12 @@ def game_control():
     for i in range(r):
         j1.nouv_item()
     print(j1.i)
-    item = str(input("Quel item utiliser ?"))
+    item = str(input("Quel item utiliser ? "))
     y = item_possédé(item)
     n = 1
     if y == "scie utilisée":
         n = 2
-    choix_tir = int(input("Tapez 1 pour vous tirer dessus, 2 pour tirer en face"))
+    choix_tir = int(input("Tapez 1 pour vous tirer dessus, 2 pour tirer en face : "))
     print(r1.bd)
     for i in range(n):
         k = tir(choix_tir)
@@ -186,7 +186,7 @@ while vivant :
             run = False
     clock.tick(60)
     surf.fill((0,0,0))
-    x = game_control()
+    x = game_control() #crash car plein d'appelle en boucle, 60 par secondes. Il faudrait separer les inputs de la focntion pour commencer (et ce qui peut aussi se répéter en boucle) : 20/01/26, 22:47 Mathis G-B
     if x == "FIN":
         vivant = False
 pygame.quit()
