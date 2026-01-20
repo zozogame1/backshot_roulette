@@ -12,9 +12,11 @@ import os
 
 class Player:
     
-    def __init__(self, vie=3, items=[]):
+    def __init__(self, vie=3, items=[], cash=10, nbr_balles_tirees=0):
         self.v = vie
         self.i = items
+        self.c = cash
+        self.nbt = nbr_balles_tirees
     
     def nouv_item(self):
         x = random.randint(0, len(items_possibles)-1)
@@ -74,7 +76,6 @@ r1 = tir_control()
 j1 = Player()
 ordre_balles = r1.ordre_balles()
 duree_round = r1.b
-tirs_en_face = r1.bd
 
 vivant = True
 surf = pygame.display.set_mode((192,108))
@@ -93,17 +94,20 @@ def game_control():
     print(j1.i)
     item = str(input("Quel item utiliser ? "))
     y = item_possédé(item)
+    print(y)
     n = 1
     if y == "scie utilisée":
         n = 2
     choix_tir = int(input("Tapez 1 pour vous tirer dessus, 2 pour tirer en face : "))
-    print(r1.bd)
     for i in range(n):
         k = tir(choix_tir)
+        print(r1.bd)
+        j1.c = int(j1.nbt * 1 + (j1.c * (1 + 0.01)**(j1.nbt+1)))
+        print(j1.c)
+        j1.nbt += 1
         if k == "perdu":
-            j1.v -= 1
-            print(j1.v)
-            if j1.v == 0:
+            print("VIE EST DE :", j1.v)
+            if j1.v == -1:
                 print("FIN")
                 return "FIN"
 
@@ -111,10 +115,11 @@ def tir(choix_tir):
     if choix_tir == 1:
         if ordre_balles[0] == 1:
             j1.v -= 1
+            del ordre_balles[0]
             return "perdu"
         else:
             r1.retirer_balles(0, 1)
-        del ordre_balles[0]
+            del ordre_balles[0]
         return "vivant"
     elif choix_tir == 2 and r1.bd > 0:
         if ordre_balles[0] == 1:
@@ -131,7 +136,7 @@ def tir(choix_tir):
     
 def utiliser_item(item):
     if item == "cigarette":
-        if j1.v < 3 and j1.v > 0:
+        if j1.v < 3 and j1.v > -1:
             j1.v += 1
         j1.retirer_item(item)
         return "vie actualisée"
@@ -186,7 +191,7 @@ while vivant :
             run = False
     clock.tick(60)
     surf.fill((0,0,0))
-    x = game_control() #crash car plein d'appelle en boucle, 60 par secondes. Il faudrait separer les inputs de la focntion pour commencer (et ce qui peut aussi se répéter en boucle) : 20/01/26, 22:47 Mathis G-B
+    x = game_control() #crash car plein d'appelle en boucle, 60 par secondes. Il faudrait separer les inputs de la fonction pour commencer (et ce qui peut aussi se répéter en boucle) : 20/01/26, 22:47 Mathis G-B
     if x == "FIN":
         vivant = False
 pygame.quit()
