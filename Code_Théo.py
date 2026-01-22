@@ -104,7 +104,7 @@ def round_control(p, t):
     choix_tir = int(input("Tapez 1 pour vous tirer dessus, 2 pour tirer en face : "))
     for i in range(n):
         k = tir(p, t, choix_tir)
-        print(t.bd)
+        print("t.bd =", t.bd)
         p.c = int(p.nbt * 1 + (p.c * (1 + 0.01)**(p.nbt+1)))
         print(p.c)
         p.nbt += 1
@@ -205,6 +205,10 @@ while vivant:
             if rejouer == "oui":
                 print("round suivant")
                 x = True
+                p = Player(3, [], p.c, p.nbt)
+                t = tir_control()
+                ordre_balles = t.ordre_balles()
+                duree_round = t.b
             else:
                 round_continue = False
                 print("Retour au lobby 2")
