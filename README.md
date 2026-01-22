@@ -3,4 +3,3 @@ Projet NSI Terminale, groupe de 5:
  - Maître de projet: Mathis G-B
  - design du jeu: Aelig :] et Jean-Baptiste
  - code du jeu: Théo, Axel et Mathis
-Axel et Théo sont des développeurs de passion qui n'hésiteront pas à mettre leurs compétences au service du projet.
