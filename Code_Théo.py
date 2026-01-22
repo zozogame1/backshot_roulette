@@ -12,7 +12,7 @@ import os
 
 class Player:
     
-    def __init__(self, vie=3, items=[], cash=10, nbr_balles_tirees=0):
+    def __init__(self, vie=3, items=[], cash=15, nbr_balles_tirees=0):
         self.v = vie
         self.i = items
         self.c = cash
@@ -77,7 +77,6 @@ items_possibles = ["cigarette", "loupe", "scie", "bière"]
 p = Player()
 t = tir_control()
 ordre_balles = t.ordre_balles()
-duree_round = t.b
 
 vivant = True
 round_continue = True
@@ -89,10 +88,11 @@ clock=pygame.time.Clock()
 
 def round_control(p, t):
     print(ordre_balles)
-    r = 1
-    if duree_round == len(ordre_balles):
-        r = 2
-    for i in range(r):
+    n = 5
+    if p.c > 20:
+        n = 8
+    m = random.randint(1, n)
+    if m == 1:
         p.nouv_item()
     print(p.i)
     item = str(input("Quel item utiliser ? "))
@@ -104,65 +104,74 @@ def round_control(p, t):
     choix_tir = int(input("Tapez 1 pour vous tirer dessus, 2 pour tirer en face : "))
     for i in range(n):
         k = tir(p, t, choix_tir)
-        print("t.bd =", t.bd)
+        print("Tu peux encore tirer", t.bd, "fois devant toi")
         p.c = int(p.nbt * 1 + (p.c * (1 + 0.01)**(p.nbt+1)))
-        print(p.c)
+        print("Tu dispose de", p.c, "$")
         p.nbt += 1
         if k == "perdu":
             print("VIE EST DE :", p.v)
             if p.v == -1:
                 print("FIN")
                 return "FIN"
+        elif k == "Le round est finit":
+            return("FIN")
 
 def tir(p, t, choix_tir):
-    if choix_tir == 1:
-        if ordre_balles[0] == 1:
-            p.v -= 1
+    if len(ordre_balles) != 0:
+        if choix_tir == 1:
+            if ordre_balles[0] == 1:
+                p.v -= 1
+                del ordre_balles[0]
+                return "perdu"
+            else:
+                t.retirer_balles(0, 1)
+                del ordre_balles[0]
+            return "vivant"
+        elif choix_tir == 2 and t.bd > 0:
+            if ordre_balles[0] == 1:
+                t.retirer_balles(1, 0)
+                t.bd -= 1
+            else:
+                t.retirer_balles(0, 1)
+                t.bd -= 1
             del ordre_balles[0]
-            return "perdu"
+            return "vivant"
         else:
-            t.retirer_balles(0, 1)
-            del ordre_balles[0]
-        return "vivant"
-    elif choix_tir == 2 and t.bd > 0:
-        if ordre_balles[0] == 1:
-            t.retirer_balles(1, 0)
-            t.bd -= 1
-        else:
-            t.retirer_balles(0, 1)
-            t.bd -= 1
-        del ordre_balles[0]
-        return "vivant"
-    else:
-        choix_tir = int(input("Il faut refaire"))
-        tir(choix_tir)
+            choix_tir = int(input("Il faut refaire"))
+            tir(choix_tir)
     
 def utiliser_item(p, t, item):
-    if item == "cigarette":
-        if p.v < 3 and p.v > -1:
-            p.v += 1
-        p.retirer_item(item)
-        return "vie actualisée"
-    if item == "loupe":
-        x = "blanc"
-        if ordre_balles[0] == 1:
+    if p.c >= 10:
+        if item == "cigarette":
+            if p.v < 3 and p.v > -1:
+                p.v += 1
             p.retirer_item(item)
-            x = "vraie"
-        p.retirer_item(item)
-        return x
-    if item == "scie":
-        p.retirer_item(item)
-        return "scie utilisée"
-    if item == "bière":
-        x = t.bb
-        if ordre_balles[0] == 1:
-            x = t.vb
-        del ordre_balles[0]
-        x -= 1
-        t.b -= 1
-        p.retirer_item(item)
-        print(ordre_balles)
-        return "balle retirée"
+            p.c -= 10
+            return "vie actualisée"
+        if item == "loupe":
+            x = "blanc"
+            if ordre_balles[0] == 1:
+                p.retirer_item(item)
+                x = "vraie"
+            p.retirer_item(item)
+            p.c -= 10
+            return x
+        if item == "scie":
+            p.retirer_item(item)
+            p.c -= 10
+            return "scie utilisée"
+        if item == "bière":
+            x = t.bb
+            if ordre_balles[0] == 1:
+                x = t.vb
+            del ordre_balles[0]
+            x -= 1
+            t.b -= 1
+            p.retirer_item(item)
+            print(ordre_balles)
+            p.c -= 10
+            return "balle retirée"
+    return "manque d'argent"
 
 def item_possédé(p, t, item):
     y = None
@@ -200,10 +209,12 @@ while vivant:
             p.c = p.c//4
             round_continue = False
             print("Retour au lobby 1")
-        elif len(ordre_balles) == 0:
+        elif len(ordre_balles) == 0 and p.v != -1:
             rejouer = str(input("Voulez-vous rejouer ?"))
             if rejouer == "oui":
                 print("round suivant")
+                if p.c < 15:
+                    p.c = 15
                 x = True
                 p = Player(3, [], p.c, p.nbt)
                 t = tir_control()
