@@ -213,3 +213,218 @@ while vivant:
                 round_continue = False
                 print("Retour au lobby 2")
 pygame.quit()
+
+class Noeud_bin:
+    
+    def __init__(self, etiquette,gauche=None, droite=None):
+        self.e = etiquette
+        if type(gauche) == Noeud_bin:
+            self.gauche = gauche
+        else:
+            self.gauche = None
+        if type(gauche) == Noeud_bin:
+            self.droit = droite
+        else:
+            self.droit = None
+            
+    def ajoute_un_fils(self, noeud):
+        assert type(noeud) == Noeud_bin
+        assert self != noeud
+        assert noeud != self.gauche and noeud != self.droit
+        if self.gauche == None:
+            self.gauche = noeud
+        else:
+            self.droit = noeud
+
+    def __repr__(self):
+        return "noeud bin : "+self.e
+    
+    def __str__(self):
+        return "noeud bin : "+self.e
+
+def nombreNoeud(arbre):
+    if arbre == None:
+        return 0
+    else:
+        return 1 + nombreNoeud(arbre.gauche) + nombreNoeud(arbre.droit)
+    
+def hauteur(arbre):
+    if arbre == None:
+        return -1
+    else:
+        return 1 + max(hauteur(arbre.gauche), hauteur(arbre.droit))
+    
+def nombreFeuilles(arbre):
+    feuilles = 0
+    if arbre == None:
+        return feuilles
+    else:
+        for i in range(arbre):
+            if hauteur(arbre[i]) == 0:
+                feuilles += 1
+        return feuilles
+
+def binaireFil(A):
+    if hauteur(A) <= 0:
+        return False
+    elif A.gauche != None and A.droit != None:
+        return False
+    elif A.droit == None:
+        if hauteur(A) == 1:
+            return True
+        else:
+            return binaireFil(A.gauche)
+    elif A.gauche == None:
+        if hauteur(A) == 1:
+            return True
+        else:
+            return binaireFil(A.droit)
+
+def binaireFil2(A):
+    if A.gauche != None and A.droit != None:
+        return False
+    elif A.droit == None:
+        return binaireFil2(A.gauche)
+    elif A.gauche == None:
+        return binaireFil2(A.droit)
+    else:
+        return True
+
+def localComplet(A):
+    if A == None:
+        return True
+    elif A.gauche == None and A.droit == None:
+        return True
+    elif A.gauche == None or A.droit == None:
+        return False
+    else:
+        return localComplet(A.gauche) and localComplet(A.droit)
+
+def localComplet2(A):
+    if A.gauche == None and A.droit == None:
+        return True
+    elif A.gauche == None or A.droit == None:
+        return False
+    else:
+        return localComplet2(A.gauche) and localComplet2(A.droit)
+    
+def complet(A):
+    if A == None:
+        return True
+    elif hauteur(A.gauche) != hauteur(A.droit):
+        return False
+    else:
+        return complet(A.gauche) and complet(A.droit)
+
+def parfait(A):
+    if A == None:
+        return True
+    elif hauteur(A.gauche) == hauteur(A.droit):
+        return complet(A.gauche) and parfait(A.droit)
+    elif hauteur(A.gauche) == hauteur(A.droit + 1):
+        return parfait(A.gauche) and complet(A.droit)
+    else:
+        return False
+
+def parcours_préfixe(A):
+    if A == None:
+        return ""
+    else:
+        return A.e + parcours_préfixe(A.gauche) + parcours_préfixe(A.droit)
+
+def parcours_infixe(A):   
+    if A == None:
+        return ""
+    else:
+        return parcours_infixe(A.gauche) + A.e + parcours_infixe(A.droit)
+
+def parcours_postfixe(A):
+    if A == None:
+        return ""
+    else:
+        return parcours_postfixe(A.gauche) + parcours_postfixe(A.droit) + A.e
+
+def estABR(A):
+    if A.gauche == None and A.droit == None:
+        return True
+    elif A.gauche == None:
+        return A.e > A.droit.e and estABR(A.droit)
+    elif A.droit == None:
+        return A.e > A.gauche.e and estABR(A.gauche)
+    else:
+        return A.gauche.e < A.e < A.droit.e and estABR(A.gauche) and estABR(A.droit)
+
+def plusPetitElemABR(A):
+    assert estABR(A)
+    if A.gauche == None:
+        return A.e
+    else:
+        return plusPetitElemABR(A.gauche)
+
+def plusGrandElemABR(A):
+    assert estABR(A)
+    if A.droit == None:
+        return A.e
+    else:
+        return plusGrandElemABR(A.droit)
+
+def estPresentDansABR(A, n):
+    assert estABR(A)
+    if A == None:
+        return False
+    elif n == A.e:
+        return True
+    elif n < A.e:
+        return estPresentDansABR(A.gauche, n)
+    else:
+        return estPresentDansABR(A.droit, n)
+
+def insererCleDansABR(n, A):
+    assert estABR(A)
+    if A == None:
+        return Noeud_bin(n)
+    if n < A.e:
+        if A.gauche == None:
+            return A.ajoute_un_fils(Noeud_bin(n))
+        else:
+            return insererCleDansABR(n, n.gauche)
+    if n > A.e:
+        if A.droit == None:
+            return A.ajoute_un_fils(Noeud_bin(n), a_gauche=False)
+        else:
+            return insererCleDansABR(n, A.droit)
+        
+A = Noeud_bin('A')
+B = Noeud_bin('B')
+C = Noeud_bin('C')
+D = Noeud_bin('D')
+E = Noeud_bin('E')
+F = Noeud_bin('F')
+G = Noeud_bin('G')
+H = Noeud_bin('H')
+I = Noeud_bin('I')
+J = Noeud_bin('J')
+K = Noeud_bin('K')
+L = Noeud_bin('L')
+M = Noeud_bin('M')
+N = Noeud_bin('N')
+O = Noeud_bin('O')
+P = Noeud_bin('P')
+Q = Noeud_bin('Q')
+
+A.ajoute_un_fils(B)
+A.ajoute_un_fils(C)
+B.ajoute_un_fils(D)
+B.ajoute_un_fils(E)
+E.ajoute_un_fils(H)
+E.ajoute_un_fils(I)
+I.ajoute_un_fils(N)
+I.ajoute_un_fils(O)
+C.ajoute_un_fils(F)
+C.ajoute_un_fils(G)
+F.ajoute_un_fils(J)
+F.ajoute_un_fils(K)
+G.ajoute_un_fils(L)
+G.ajoute_un_fils(M)
+M.ajoute_un_fils(P)
+M.ajoute_un_fils(Q)
