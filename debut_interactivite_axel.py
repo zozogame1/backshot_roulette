@@ -20,11 +20,12 @@ class Rectangle:
 
 L = []
 posX = 200
-for i in range(4):
-    L.append(Rectangle(posX, 300, 20, 20))
-    L.append(Rectangle(posX, 340, 20, 20))
-    posX += 40
-L2 = []
+def remplir(L,posX):
+    for i in range(4):
+        L.append(Rectangle(posX, 300, 20, 20))
+        L.append(Rectangle(posX, 340, 20, 20))
+        posX += 40
+remplir(L, posX)
 while run:
     surf.fill((0,0,0))
 
@@ -37,7 +38,8 @@ while run:
                     rep = str(input("voulez vous prendre cet objet : "))
                     if rep == "oui":
                         L.remove(r)
-                        
+        if L == []:
+            remplir(L,posX)
                     
     
 
