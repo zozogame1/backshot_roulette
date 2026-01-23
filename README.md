@@ -2,4 +2,4 @@ Un jeu inspiré par le jeu "Backshot Roulette", vue de face. Le joueur tire des 
 Projet NSI Terminale, groupe de 5:
  - Maître de projet: Mathis G-B
  - design du jeu: Aelig :] et Jean-Baptiste
- - code du jeu: Théo, Axel et Mathis
+ - code du jeu: Théo, Axel
