@@ -16,7 +16,6 @@ class Player:
         self.v = vie
         self.i = items
         self.c = cash
-        self.nbt = nbr_balles_tirees
     
     def nouv_item(self):
         x = random.randint(0, len(items_possibles)-1)
@@ -88,9 +87,9 @@ clock=pygame.time.Clock()
 
 def round_control(p, t):
     print(ordre_balles)
-    n = 5
+    n = 2
     if p.c > 20:
-        n = 8
+        n = 3
     m = random.randint(1, n)
     if m == 1:
         p.nouv_item()
@@ -105,9 +104,8 @@ def round_control(p, t):
     for i in range(n):
         k = tir(p, t, choix_tir)
         print("Tu peux encore tirer", t.bd, "fois devant toi")
-        p.c = int(p.nbt * 1 + (p.c * (1 + 0.01)**(p.nbt+1)))
+        p.c += 5
         print("Tu dispose de", p.c, "$")
-        p.nbt += 1
         if k == "perdu":
             print("VIE EST DE :", p.v)
             if p.v == -1:
@@ -213,10 +211,9 @@ while vivant:
             rejouer = str(input("Voulez-vous rejouer ?"))
             if rejouer == "oui":
                 print("round suivant")
-                if p.c < 15:
-                    p.c = 15
-                x = True
-                p = Player(3, [], p.c, p.nbt)
+                if p.c < 10:
+                    p.c = 10
+                p = Player(3, [], p.c)
                 t = tir_control()
                 ordre_balles = t.ordre_balles()
                 duree_round = t.b
