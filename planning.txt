@@ -6,8 +6,19 @@
 5. Ajouter de la vrai interactivité
 6. Rajouter des sons
 
+
+SEMAINE 1: Création du projet + création du code de base
+
+SEMAINE 2: Focus sur les fonctionnalités principales du jeu (interactivités, mechaniques,...) + fusionner les 2 codes
+
+SEMAINE 3: Continuer sur le code (résultat des 2 fusions)
+
+SEMAINE 4: Polissage du code
+
+
 EXTRAS:
 - Menu principal
 - Menu option
+
 
 --LE PLANNING N'EST PAS DEFINITIF EST VA SUREMENT AVOIR DES CHOSES RAJOUTEES/SUPRIMMEES--
