@@ -20,7 +20,7 @@ class Rectangle:
 
 class ImageBouton:
     def __init__(self, nom, ext, pos, size):
-        chemin = os.path.join("Image", f"{nom}.{ext}")
+        chemin = os.path.join("images", f"{nom}.{ext}")
         self.image = pygame.image.load(chemin).convert_alpha()
         self.image = pygame.transform.scale(self.image, size)
         self.rect = self.image.get_rect(topleft=pos)
@@ -156,21 +156,21 @@ r_clic = None
 
 img1 = ImageBouton(
     nom="bouton",
-    ext="jpg",
+    ext="png",
     pos=(100, 200),
     size=(120, 60)
 )
 
 img2 = ImageBouton(
     nom="bouton",
-    ext="jpg",
+    ext="png",
     pos=(300, 200),
     size=(60, 60)
 )
 
 img3 = ImageBouton(
     nom="bouton",
-    ext="jpg",
+    ext="png",
     pos=(500, 300),
     size=(120, 120)
 )
