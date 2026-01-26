@@ -10,6 +10,29 @@ import os
 
 # ========= CLASSES =========
 
+class Rectangle:
+    def __init__(self, x, y, w, h, couleur=(255, 0, 0)):
+        self.rect = pygame.Rect(x, y, w, h)
+        self.couleur = couleur
+
+    def dessine(self, surf):
+        pygame.draw.rect(surf, self.couleur, self.rect)
+
+class ImageBouton:
+    def __init__(self, nom, ext, pos, size):
+        chemin = os.path.join("Image", f"{nom}.{ext}")
+        self.image = pygame.image.load(chemin).convert_alpha()
+        self.image = pygame.transform.scale(self.image, size)
+        self.rect = self.image.get_rect(topleft=pos)
+        self.visible = False
+
+    def dessine(self, surf):
+        if self.visible:
+            surf.blit(self.image, self.rect.topleft)
+
+    def clique(self, pos):
+        return self.visible and self.rect.collidepoint(pos)
+
 class Player:
     
     def __init__(self, vie=3, items=[], cash=15, nbr_balles_tirees=0):
@@ -69,75 +92,14 @@ class tir_control:
         return self.b, self.vb, self.bb
 
 
-# ========= VARIABLES =========
-
-items_possibles = ["cigarette", "loupe", "scie", "bière"]
-
-p = Player()
-t = tir_control()
-ordre_balles = t.ordre_balles()
-
-vivant = True
-round_continue = True
-surf = pygame.display.set_mode((192,108))
-clock=pygame.time.Clock()
-
-
 # ========= FONCTIONS =========
 
-def round_control(p, t):
-    print(ordre_balles)
-    n = 2
-    if p.c > 20:
-        n = 3
-    m = random.randint(1, n)
-    if m == 1:
-        p.nouv_item()
-    print(p.i)
-    item = str(input("Quel item utiliser ? "))
-    y = item_possédé(p, t, item)
-    print(y)
-    n = 1
-    if y == "scie utilisée":
-        n = 2
-    choix_tir = int(input("Tapez 1 pour vous tirer dessus, 2 pour tirer en face : "))
-    for i in range(n):
-        k = tir(p, t, choix_tir)
-        print("Tu peux encore tirer", t.bd, "fois devant toi")
-        p.c += 5
-        print("Tu dispose de", p.c, "$")
-        if k == "perdu":
-            print("VIE EST DE :", p.v)
-            if p.v == -1:
-                print("FIN")
-                return "FIN"
-        elif k == "Le round est finit":
-            return("FIN")
+def remplir(L, posX):
+    for i in range(4):
+        L.append(Rectangle(posX, 300, 20, 20))
+        L.append(Rectangle(posX, 340, 20, 20))
+        posX += 40
 
-def tir(p, t, choix_tir):
-    if len(ordre_balles) != 0:
-        if choix_tir == 1:
-            if ordre_balles[0] == 1:
-                p.v -= 1
-                del ordre_balles[0]
-                return "perdu"
-            else:
-                t.retirer_balles(0, 1)
-                del ordre_balles[0]
-            return "vivant"
-        elif choix_tir == 2 and t.bd > 0:
-            if ordre_balles[0] == 1:
-                t.retirer_balles(1, 0)
-                t.bd -= 1
-            else:
-                t.retirer_balles(0, 1)
-                t.bd -= 1
-            del ordre_balles[0]
-            return "vivant"
-        else:
-            choix_tir = int(input("Il faut refaire"))
-            tir(choix_tir)
-    
 def utiliser_item(p, t, item):
     if p.c >= 10:
         if item == "cigarette":
@@ -179,45 +141,92 @@ def item_possédé(p, t, item):
             return y
     return y
 
-def image(nom, ext, x=800, y=600):
-    img = pygame.image.load(os.path.join("Image", f"{nom}.{ext}")).convert_alpha()
-    img = pygame.transform.scale(img, (x, y))
-    return img
 
-def animation(nb_frames, nom, x=800, y=600):
-    frames = []
-    for i in range(1, nb_frames+1):
-        img = pygame.image.load(os.path.join("Image", nom, f"{i}.jpg")).convert_alpha()
-        img = pygame.transform.scale(img, (x, y))
-        frames.append(img)
-    return frames
+# ========= VARIABLES =========
+
+pygame.init()
+screen = pygame.display.set_mode((800, 600))
+clock = pygame.time.Clock()
+
+run = True
+
+objet = []
+remplir(objet, 200)
+r_clic = None
+
+img1 = ImageBouton(
+    nom="bouton",
+    ext="jpg",
+    pos=(100, 200),
+    size=(120, 60)
+)
+
+img2 = ImageBouton(
+    nom="bouton",
+    ext="jpg",
+    pos=(300, 200),
+    size=(60, 60)
+)
+
+img3 = ImageBouton(
+    nom="bouton",
+    ext="jpg",
+    pos=(500, 300),
+    size=(120, 120)
+)
+
+items_possibles = ["cigarette", "loupe", "scie", "bière"]
+
+p = Player()
+t = tir_control()
+ordre_balles = t.ordre_balles()
+
+vivant = True
+round_continue = False
+
+img3.visible = True
 
 
 # ========= CORPS DE PROGRAMME =========
 
-while vivant:
+while run:
+    screen.fill((0, 0, 0))
+
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
-            vivant = False
+            run = False
+
+        elif event.type == pygame.MOUSEBUTTONUP and event.button == 1:
+            if round_continue == True:
+                for r in objet:
+                    if r.rect.collidepoint(event.pos):
+                        img1.visible = True
+                        img2.visible = True
+                        r_clic = r
+                        print(r_clic)
+    
+                    if img1.clique(event.pos) and r_clic:
+                        objet.remove(r_clic)
+                        item_possédé(p, t, p.i[r_clic])
+                        img1.visible = False
+                        img2.visible = False
+                        
+                    if img2.clique(event.pos):
+                        img1.visible = False
+                        img2.visible = False
+            if img3.clique(event.pos):
+                img3.visible = False
+    if len(objet) == 0:
+        remplir(objet, 200)
+
+    for r in objet:
+        r.dessine(screen)
+
+    img1.dessine(screen)
+    img2.dessine(screen)
+    img3.dessine(screen)
+
+    pygame.display.flip()
     clock.tick(60)
-    surf.fill((0,0,0))
-    while round_continue:
-        x = round_control(p, t) #crash car plein d'appelle en boucle, 60 par secondes. Il faudrait separer les inputs de la fonction pour commencer (et ce qui peut aussi se répéter en boucle) : 20/01/26, 22:47 Mathis G-B
-        if x == "FIN":
-            p.c = p.c//4
-            round_continue = False
-            print("Retour au lobby 1")
-        elif len(ordre_balles) == 0 and p.v != -1:
-            rejouer = str(input("Voulez-vous rejouer ?"))
-            if rejouer == "oui":
-                print("round suivant")
-                if p.c < 10:
-                    p.c = 10
-                p = Player(3, [], p.c)
-                t = tir_control()
-                ordre_balles = t.ordre_balles()
-                duree_round = t.b
-            else:
-                round_continue = False
-                print("Retour au lobby 2")
+    
 pygame.quit()
