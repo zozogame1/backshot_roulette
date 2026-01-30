@@ -219,5 +219,6 @@ while vivant:
                 duree_round = t.b
             else:
                 round_continue = False
-                print("Retour au lobby 2")
+                # print("Retour au lobby 2")
+                vivant = False
 pygame.quit()
