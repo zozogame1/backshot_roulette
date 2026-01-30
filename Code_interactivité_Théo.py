@@ -25,9 +25,8 @@ class ImageBouton:
     def clique(self, pos):
         return self.visible and self.rect.collidepoint(pos)
 
-
 class Player:
-    def __init__(self, vie=3, items=[], cash=15):
+    def __init__(self, vie=3, items=[], cash=150):
         self.v = vie
         self.i = items
         self.c = cash
@@ -38,7 +37,6 @@ class Player:
     def retirer_item(self, item):
         if item in self.i:
             self.i.remove(item)
-
 
 class tir_control:
     def __init__(self):
@@ -63,12 +61,22 @@ class tir_control:
 
 # ========= FONCTIONS =========
 
-def remplir(objet, inventaire, posX=200, posY=300, size=(40, 40)):
+def remplir(objet, inventaire, posX=250, posY=400, size=(60, 60)):
     objet.clear()
-    for item in inventaire:
-        bouton = ImageBouton(item, "jpg", (posX, posY), size)
+    
+    items_par_ligne = (len(inventaire) + 1) // 2
+    espace_x = size[0] + 20
+    espace_y = size[1] + 20
+
+    for i, item in enumerate(inventaire):
+        ligne = i // items_par_ligne
+        colonne = i % items_par_ligne
+
+        x = posX + colonne * espace_x
+        y = posY + ligne * espace_y
+
+        bouton = ImageBouton(item, "jpg", (x, y), size)
         objet.append(bouton)
-        posX += size[0] + 20
 
 def utiliser_item(p, t, item):
     if p.c < 10:
@@ -100,16 +108,16 @@ run = True
 
 items_possibles = ["cigarette", "loupe", "couteau", "biere"]
 
-p = Player(items=["cigarette", "loupe", "biere", "cigarette", "loupe", "biere","cigarette", "loupe"])
+p = Player(items=["cigarette", "loupe", "biere", "cigarette", "loupe", "biere", "cigarette", "loupe"])
 t = tir_control()
 ordre_balles = t.ordre_balles()
 
 image_objet = []
 remplir(image_objet, p.i)
 
-img1 = ImageBouton("bouton", "jpg", (100, 200), (120, 60))
-img2 = ImageBouton("bouton", "jpg", (300, 200), (60, 60))
-img3 = ImageBouton("bouton", "jpg", (500, 300), (120, 120))
+img1 = ImageBouton("bouton", "png", (300, 300), (120, 60))
+img2 = ImageBouton("bouton", "png", (430, 300), (60, 60))
+img3 = ImageBouton("bouton", "png", (290, 200), (220, 100))
 
 img1.visible = False
 img2.visible = False
