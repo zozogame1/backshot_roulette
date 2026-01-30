@@ -118,10 +118,12 @@ remplir(image_objet, p.i)
 img1 = ImageBouton("bouton", "png", (300, 300), (120, 60))
 img2 = ImageBouton("bouton", "png", (430, 300), (60, 60))
 img3 = ImageBouton("bouton", "png", (290, 200), (220, 100))
+img4 = ImageBouton("bouton", "png", (100, 200), (220, 100))
 
 img1.visible = False
 img2.visible = False
 img3.visible = True
+img4.visible = False
 
 obj = None
 round_continue = False
@@ -160,13 +162,24 @@ while run:
             if img3.clique(event.pos):
                 img3.visible = False
                 round_continue = True       
-
+        
+        elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 3:
+            for i in range(len(image_objet)):
+                if image_objet[i].clique(event.pos) and round_continue == True:
+                    img4.visible = True
+        
+        elif event.type == pygame.MOUSEBUTTONUP and event.button == 3:
+            for i in range(len(image_objet)):
+                if image_objet[i].clique(event.pos) and round_continue == True:
+                    img4.visible = False
+                    
     for r in image_objet:
         r.dessine(screen)
 
     img1.dessine(screen)
     img2.dessine(screen)
     img3.dessine(screen)
+    img4.dessine(screen)
 
     pygame.display.flip()
     clock.tick(60)
