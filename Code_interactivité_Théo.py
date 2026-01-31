@@ -61,12 +61,39 @@ class tir_control:
 
 # ========= FONCTIONS =========
 
-def remplir(objet, inventaire, posX=250, posY=400, size=(60, 60)):
+def tir(p, t, choix_tir):
+    if len(ordre_balles) != 0:
+        
+        if choix_tir == 1:
+            
+            if ordre_balles[0] == 1:
+                p.v -= 1
+                del ordre_balles[0]
+                return "perdu"
+            else:
+                t.retirer_balles(0, 1)
+                del ordre_balles[0]
+            return "vivant"
+        
+        elif choix_tir == 2 and t.bd > 0:
+            if ordre_balles[0] == 1:
+                t.retirer_balles(1, 0)
+                t.bd -= 1
+            else:
+                t.retirer_balles(0, 1)
+                t.bd -= 1
+            del ordre_balles[0]
+            return "vivant"
+        else:
+            choix_tir = int(input("Il faut refaire"))
+            tir(choix_tir)
+
+def afficher_items(objet, inventaire, posX=430, posY=570, size=(250, 250)):
     objet.clear()
     
     items_par_ligne = (len(inventaire) + 1) // 2
-    espace_x = size[0] + 20
-    espace_y = size[1] + 20
+    espace_x = size[0] + 30
+    espace_y = size[1] + 10
 
     for i, item in enumerate(inventaire):
         ligne = i // items_par_ligne
@@ -75,7 +102,7 @@ def remplir(objet, inventaire, posX=250, posY=400, size=(60, 60)):
         x = posX + colonne * espace_x
         y = posY + ligne * espace_y
 
-        bouton = ImageBouton(item, "jpg", (x, y), size)
+        bouton = ImageBouton(item, "png", (x, y), size)
         objet.append(bouton)
 
 def utiliser_item(p, t, item):
@@ -98,35 +125,51 @@ def utiliser_item(p, t, item):
     p.retirer_item(item)
     p.c -= 10
 
+def image(nom, ext, x=1920, y=1080):
+    img = pygame.image.load(os.path.join("Image", f"{nom}.{ext}")).convert_alpha()
+    img = pygame.transform.scale(img, (x, y))
+    return img
+
+def animation(nb_frames, nom, x=1920, y=1080):
+    frames = []
+    for i in range(1, nb_frames+1):
+        img = pygame.image.load(os.path.join("Image", nom, f"{i}.jpg")).convert_alpha()
+        img = pygame.transform.scale(img, (x, y))
+        frames.append(img)
+    return frames
+
 
 # ========= VARIABLES =========
 
 pygame.init()
-screen = pygame.display.set_mode((800, 600))
+screen = pygame.display.set_mode((1920, 1080))
 clock = pygame.time.Clock()
 run = True
 
 items_possibles = ["cigarette", "loupe", "couteau", "biere"]
 
-p = Player(items=["cigarette", "loupe", "biere", "cigarette", "loupe", "biere", "cigarette", "loupe"])
+p = Player(items=["loupe", "biere", "loupe", "loupe", "biere", "biere", "loupe", "biere"])
 t = tir_control()
 ordre_balles = t.ordre_balles()
 
 image_objet = []
-remplir(image_objet, p.i)
+afficher_items(image_objet, p.i)
 
-img1 = ImageBouton("bouton", "png", (300, 300), (120, 60))
-img2 = ImageBouton("bouton", "png", (430, 300), (60, 60))
-img3 = ImageBouton("bouton", "png", (290, 200), (220, 100))
-img4 = ImageBouton("bouton", "png", (100, 200), (220, 100))
+img1 = ImageBouton("bouton", "jpg", (760, 500), (300, 100)) # accepter l'utilisation
+img2 = ImageBouton("bouton", "jpg", (1075, 500), (100, 100)) # refuser l'utilisation
+img3 = ImageBouton("bouton", "jpg", (760, 450), (400, 150)) # équivalent d'un bouton "jouer"
+img4 = ImageBouton("bouton", "jpg", (710, 400), (500, 200)) # bouton inspecter
 
 img1.visible = False
 img2.visible = False
 img3.visible = True
 img4.visible = False
 
+BG = image("BG", "png")
+
 obj = None
 round_continue = False
+
 
 # ========= BOUCLE PRINCIPALE =========
 
@@ -145,9 +188,9 @@ while run:
                     img1.visible = True
                     img2.visible = True
 
-            if img1.clique(event.pos) and obj != []:
+            if img1.clique(event.pos):
                 x = utiliser_item(p, t, obj.item)
-                remplir(image_objet, p.i)
+                afficher_items(image_objet, p.i)
                 img1.visible = False
                 img2.visible = False
                 obj = None
@@ -170,11 +213,13 @@ while run:
         
         elif event.type == pygame.MOUSEBUTTONUP and event.button == 3:
             for i in range(len(image_objet)):
-                if image_objet[i].clique(event.pos) and round_continue == True:
+                if round_continue == True:
                     img4.visible = False
+      
+    screen.blit(BG, (0, 0))         
                     
-    for r in image_objet:
-        r.dessine(screen)
+    for i in range(len(image_objet)):
+        image_objet[i].dessine(screen)
 
     img1.dessine(screen)
     img2.dessine(screen)
