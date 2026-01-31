@@ -12,7 +12,7 @@ import os
 class ImageBouton:
     def __init__(self, nom, ext, pos, size):
         self.item = nom
-        chemin = os.path.join("Image", f"{nom}.{ext}")
+        chemin = os.path.join("images", f"{nom}.{ext}")
         self.image = pygame.image.load(chemin).convert_alpha()
         self.image = pygame.transform.scale(self.image, size)
         self.rect = self.image.get_rect(topleft=pos)
@@ -146,7 +146,7 @@ screen = pygame.display.set_mode((1920, 1080))
 clock = pygame.time.Clock()
 run = True
 
-items_possibles = ["cigarette", "loupe", "couteau", "biere"]
+items_possibles = ["cigarette", "loupe", "scie", "biere"]
 
 p = Player(items=["loupe", "biere", "loupe", "loupe", "biere", "biere", "loupe", "biere"])
 t = tir_control()
