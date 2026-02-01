@@ -215,7 +215,9 @@ while run:
             for i in range(len(image_objet)):
                 if round_continue == True:
                     img4.visible = False
-      
+        elif event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_a:
+                tir
     screen.blit(BG, (0, 0))         
                     
     for i in range(len(image_objet)):
