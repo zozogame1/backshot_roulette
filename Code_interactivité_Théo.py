@@ -57,7 +57,11 @@ class tir_control:
                 bb -= 1
                 x.append(2)
         return x
-
+    def retirer_balles(self, nbr_tirs_vb, nbr_tirs_bb):
+        self.b -= nbr_tirs_vb + nbr_tirs_bb
+        self.vb -= nbr_tirs_vb
+        self.bb -= nbr_tirs_bb
+        return self.b, self.vb, self.bb
 
 # ========= FONCTIONS =========
 
@@ -159,11 +163,17 @@ img1 = ImageBouton("bouton", "png", (760, 500), (300, 100)) # accepter l'utilisa
 img2 = ImageBouton("bouton", "png", (1075, 500), (100, 100)) # refuser l'utilisation
 img3 = ImageBouton("bouton", "png", (760, 450), (400, 150)) # équivalent d'un bouton "jouer"
 img4 = ImageBouton("bouton", "png", (710, 400), (500, 200)) # bouton inspecter
+img5 = ImageBouton("check", "png", (1500, 600), (100, 100)) # bouton pour le tir
+img6 = ImageBouton("bouton", "png", (1480, 580), (100, 100)) # tir sur soi
+img7 = ImageBouton("bouton", "png", (1520, 580), (100, 100)) #tir en face
 
 img1.visible = False
 img2.visible = False
 img3.visible = True
 img4.visible = False
+img5.visible = True
+img6.visible = False
+img7.visible = False
 
 BG = image("BG", "png")
 
@@ -205,7 +215,11 @@ while run:
             if img3.clique(event.pos):
                 img3.visible = False
                 round_continue = True       
-        
+            if img5.clique(event.pos):
+                img5.visible = False
+                img6.visible = True
+                img7.visible = True
+
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 3:
             for i in range(len(image_objet)):
                 if image_objet[i].clique(event.pos) and round_continue == True:
@@ -218,6 +232,9 @@ while run:
         elif event.type == pygame.KEYDOWN:
             if event.key == pygame.K_ESCAPE:
                 run = False
+        elif event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_a:
+                img5.visible = False
                 
     screen.blit(BG, (0, 0))         
                     
@@ -228,6 +245,7 @@ while run:
     img2.dessine(screen)
     img3.dessine(screen)
     img4.dessine(screen)
+    img5.dessine(screen)
 
     pygame.display.flip()
     clock.tick(60)
