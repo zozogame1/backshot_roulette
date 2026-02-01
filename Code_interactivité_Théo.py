@@ -165,7 +165,8 @@ img3 = ImageBouton("bouton", "png", (760, 450), (400, 150)) # équivalent d'un b
 img4 = ImageBouton("bouton", "png", (710, 400), (500, 200)) # bouton inspecter
 img5 = ImageBouton("check", "png", (1600, 600), (100, 100)) # bouton pour le tir
 img6 = ImageBouton("bouton", "png", (1480, 500), (100, 100)) # tir sur soi
-img7 = ImageBouton("bouton", "png", (1720, 500), (100, 100)) #tir en face
+img7 = ImageBouton("bouton", "png", (1720, 500), (100, 100)) # tir en face
+img8 = image("revolver0", "png", 1720, 500) # pistolet
 
 img1.visible = False
 img2.visible = False
@@ -179,7 +180,7 @@ BG = image("BG", "png")
 obj = None
 round_continue = False
 
-clicks = []
+
 # ========= BOUCLE PRINCIPALE =========
 
 while run:
@@ -211,19 +212,20 @@ while run:
                 img2.visible = False
                 obj = None
 
-            elif img3.clique(event.pos):
+            if img3.clique(event.pos):
                 img3.visible = False
-                round_continue = True       
-            elif img5.clique(event.pos):
+                round_continue = True
+                
+            if img5.clique(event.pos):
                 img5.visible = False
                 img6.visible = True
                 img7.visible = True
-            elif img6.clique(event.pos):
-                img6.visible = False
-                img7.visible = False
-            elif img7.clique(event.pos):
-                img6.visible = False
-                img7.visible = False
+                
+            if img6.clique(event.pos):
+                img8 = image("revolver1", "png", 1720, 500)
+            
+            if img7.clique(event.pos):
+                img8 = image("revolver2", "png", 1720, 500)
             
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 3:
             for i in range(len(image_objet)):
@@ -234,20 +236,16 @@ while run:
             for i in range(len(image_objet)):
                 if round_continue == True:
                     img4.visible = False
-        elif event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_ESCAPE:
-                run = False
-            elif event.key == pygame.K_a:
-                img5.visible = False
-                img6.visible = True
-                img7.visible = True
-                clicks.append('a')
-            elif event.key == pygame.K_b:
-                if clicks and clicks[-1] == 'a':
-                    print('clique sur b après a')
-                    clicks.append('b')
-                    
-    screen.blit(BG, (0, 0))         
+        
+        elif event.type == pygame.K_ESCAPE:
+            run = False
+
+        # elif event.type == pygame.KEYDOWN:
+        #     if event.key == pygame.K_a:
+
+                
+    screen.blit(BG, (0, 0))
+    screen.blit(img8, (100, 100))       
                     
     for i in range(len(image_objet)):
         image_objet[i].dessine(screen)
