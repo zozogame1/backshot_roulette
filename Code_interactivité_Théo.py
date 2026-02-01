@@ -126,14 +126,14 @@ def utiliser_item(p, t, item):
     p.c -= 10
 
 def image(nom, ext, x=1920, y=1080):
-    img = pygame.image.load(os.path.join("Image", f"{nom}.{ext}")).convert_alpha()
+    img = pygame.image.load(os.path.join("images", f"{nom}.{ext}")).convert_alpha()
     img = pygame.transform.scale(img, (x, y))
     return img
 
 def animation(nb_frames, nom, x=1920, y=1080):
     frames = []
     for i in range(1, nb_frames+1):
-        img = pygame.image.load(os.path.join("Image", nom, f"{i}.jpg")).convert_alpha()
+        img = pygame.image.load(os.path.join("images", nom, f"{i}.jpg")).convert_alpha()
         img = pygame.transform.scale(img, (x, y))
         frames.append(img)
     return frames
@@ -216,8 +216,9 @@ while run:
                 if round_continue == True:
                     img4.visible = False
         elif event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_a:
-                tir
+            if event.key == pygame.K_ESCAPE:
+                run = False
+                
     screen.blit(BG, (0, 0))         
                     
     for i in range(len(image_objet)):
