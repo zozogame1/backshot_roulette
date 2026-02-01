@@ -137,7 +137,7 @@ def image(nom, ext, x=1920, y=1080):
 def animation(nb_frames, nom, x=1920, y=1080):
     frames = []
     for i in range(1, nb_frames+1):
-        img = pygame.image.load(os.path.join("images", nom, f"{i}.jpg")).convert_alpha()
+        img = pygame.image.load(os.path.join("images", nom, f"{i}.png")).convert_alpha()
         img = pygame.transform.scale(img, (x, y))
         frames.append(img)
     return frames
@@ -173,7 +173,6 @@ img3.visible = True
 img4.visible = False
 img6.visible = False
 img7.visible = False
-
 
 BG = image("BG", "png")
 
@@ -219,6 +218,12 @@ while run:
                 img5.visible = False
                 img6.visible = True
                 img7.visible = True
+            if img6.clique(event.pos):
+                animation_tir = animation(2, "revolver ", 1920, 1080)
+                for frame in animation_tir:
+                    screen.blit(frame, (0, 0))
+                    pygame.display.flip()
+                    pygame.time.delay(50)   
             
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 3:
             for i in range(len(image_objet)):
