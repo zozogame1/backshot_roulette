@@ -219,7 +219,7 @@ while run:
                 img6.visible = True
                 img7.visible = True
             if img6.clique(event.pos):
-                animation_tir = animation(2, "revolver ", 1920, 1080)
+                animation_tir = animation(2, "revolver", 1920, 1080)
                 for frame in animation_tir:
                     screen.blit(frame, (0, 0))
                     pygame.display.flip()
