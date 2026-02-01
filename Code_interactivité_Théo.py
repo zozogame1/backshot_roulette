@@ -179,7 +179,7 @@ BG = image("BG", "png")
 obj = None
 round_continue = False
 
-
+clicks = []
 # ========= BOUCLE PRINCIPALE =========
 
 while run:
@@ -211,19 +211,19 @@ while run:
                 img2.visible = False
                 obj = None
 
-            if img3.clique(event.pos):
+            elif img3.clique(event.pos):
                 img3.visible = False
                 round_continue = True       
-            if img5.clique(event.pos):
+            elif img5.clique(event.pos):
                 img5.visible = False
                 img6.visible = True
                 img7.visible = True
-            if img6.clique(event.pos):
-                animation_tir = animation(2, "revolver", 1920, 1080)
-                for frame in animation_tir:
-                    screen.blit(frame, (0, 0))
-                    pygame.display.flip()
-                    pygame.time.delay(50)   
+            elif img6.clique(event.pos):
+                img6.visible = False
+                img7.visible = False
+            elif img7.clique(event.pos):
+                img6.visible = False
+                img7.visible = False
             
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 3:
             for i in range(len(image_objet)):
@@ -237,10 +237,16 @@ while run:
         elif event.type == pygame.KEYDOWN:
             if event.key == pygame.K_ESCAPE:
                 run = False
-        # elif event.type == pygame.KEYDOWN:
-        #     if event.key == pygame.K_a:
-
-                
+            elif event.key == pygame.K_a:
+                img5.visible = False
+                img6.visible = True
+                img7.visible = True
+                clicks.append('a')
+            elif event.key == pygame.K_b:
+                if clicks and clicks[-1] == 'a':
+                    print('clique sur b après a')
+                    clicks.append('b')
+                    
     screen.blit(BG, (0, 0))         
                     
     for i in range(len(image_objet)):
