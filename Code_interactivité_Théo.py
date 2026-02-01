@@ -155,10 +155,10 @@ ordre_balles = t.ordre_balles()
 image_objet = []
 afficher_items(image_objet, p.i)
 
-img1 = ImageBouton("bouton", "jpg", (760, 500), (300, 100)) # accepter l'utilisation
-img2 = ImageBouton("bouton", "jpg", (1075, 500), (100, 100)) # refuser l'utilisation
-img3 = ImageBouton("bouton", "jpg", (760, 450), (400, 150)) # équivalent d'un bouton "jouer"
-img4 = ImageBouton("bouton", "jpg", (710, 400), (500, 200)) # bouton inspecter
+img1 = ImageBouton("bouton", "png", (760, 500), (300, 100)) # accepter l'utilisation
+img2 = ImageBouton("bouton", "png", (1075, 500), (100, 100)) # refuser l'utilisation
+img3 = ImageBouton("bouton", "png", (760, 450), (400, 150)) # équivalent d'un bouton "jouer"
+img4 = ImageBouton("bouton", "png", (710, 400), (500, 200)) # bouton inspecter
 
 img1.visible = False
 img2.visible = False
