@@ -243,12 +243,15 @@ while run:
                 if round_continue == True:
                     img4.visible = False
         
-        elif event.type == pygame.K_ESCAPE:
-            run = False
-        
-        elif event.type == pygame.K_a:
-            pass
+        elif event.type == pygame.KEYDOWN:
+            
+            if event.key == pygame.K_ESCAPE:
+                run = False
+                
+            if event.key == pygame.K_a:
+                pass
 
+                
     screen.blit(BG, (0, 0))
     screen.blit(img8, (pistoletX, pistoletY))       
                     
