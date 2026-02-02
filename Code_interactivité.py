@@ -174,6 +174,7 @@ img6.visible = False
 img7.visible = False
 
 BG = image("BG", "png")
+Vie = image("Vie", "png")
 
 obj = None
 choix_tir = None
@@ -257,6 +258,11 @@ while run:
                     
     for i in range(len(image_objet)):
         image_objet[i].dessine(screen)
+    
+    for i in range(p.v):
+        posX = 100
+        posX = posX + i*100
+        screen.blit(Vie, (posX, 0))
 
     img1.dessine(screen)
     img2.dessine(screen)
