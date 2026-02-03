@@ -172,7 +172,7 @@ revolver = image("revolver0", "png", 300, 300) # pistolet
 vie = image("bouton", "png", 125, 125) # vie
 argent = image("bouton", "png", 270, 125) # argent
 balles = image("bouton", "png", 75, 75) # balles à tirer en face restantes
-img_item = image("bouton", "png", 100, 100) # texte utilisation items
+img_item = image("bouton", "png", 400, 200) # texte utilisation items
 
 obj = None
 choix_tir = None
@@ -194,13 +194,13 @@ while run:
 
         elif event.type == pygame.MOUSEBUTTONUP and event.button == 1:
             for i in range(len(image_objet)):
-                if image_objet[i].clique(event.pos) and round_continue == True:
+                if image_objet[i].clique(event.pos) and round_continue == True and objet_utilisable == True:
                     obj = image_objet[i]
                     img1.visible = True
                     img2.visible = True
 
             if img1.clique(event.pos):
-                if p.c >= 10 and objet_utilisable == True:
+                if p.c >= 10:
                     x = utiliser_item(p, t, obj.item)
                     p.retirer_item(obj.item)
                     p.c -= 10
@@ -226,10 +226,10 @@ while run:
                 img5.visible = False
                 img6.visible = True
                 img7.visible = True
-                img_item = image("bouton", "png", 100, 100)
                 
             if img6.clique(event.pos):
                 revolver = image("revolver1", "png", 300, 300)
+                img_item = image("bouton", "png", 100, 100)
                 choix_tir = 1
                 pistoletX, pistoletY = 810, 500
                 tir(p, t, choix_tir)
@@ -238,6 +238,7 @@ while run:
             
             if img7.clique(event.pos):
                 revolver = image("revolver2", "png", 300, 300)
+                img_item = image("bouton", "png", 100, 100)
                 choix_tir = 2
                 pistoletX, pistoletY = 810, 500
                 tir(p, t, choix_tir)
@@ -289,7 +290,7 @@ while run:
     screen.blit(BG, (0, 0))
     screen.blit(revolver, (pistoletX, pistoletY))
     screen.blit(argent, (1600, 50))
-    screen.blit(img_item, (1000, 1000))
+    screen.blit(img_item, (800, 200))
                     
     for i in range(len(image_objet)):
         image_objet[i].dessine(screen)
