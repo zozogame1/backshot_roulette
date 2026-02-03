@@ -180,15 +180,32 @@ round_continue = False
 pistoletX, pistoletY = 1500, 700
 clicks = []
 bouton_click = False
+if bouton_click == True:
+    img5.visible = False
+    img6.visible = True
+    img7.visible = True
+elif bouton_click == False:
+    img5.visible = True
+    img6.visible = False
+    img7.visible = False 
 objet_utilisable = True
 couteau_utilise = False
 
+son_du_tir = pygame.mixer.Sound("tir revolver.mp3")
 
 # ========= BOUCLE PRINCIPALE =========
 
 while run:
-    screen.fill((0, 0, 0))
-
+    screen.fill((255, 255, 255))
+       
+    if bouton_click == True:
+        img5.visible = False
+        img6.visible = True
+        img7.visible = True
+    elif bouton_click == False:
+        img5.visible = True
+        img6.visible = False
+        img7.visible = False    
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             run = False
@@ -215,7 +232,6 @@ while run:
                 obj = None
                 if x == "manque d'argent":
                     img3.visible = True
-
             if img2.clique(event.pos):
                 img1.visible = False
                 img2.visible = False
@@ -226,12 +242,10 @@ while run:
                 round_continue = True
                 
             if img5.clique(event.pos) and round_continue == True:
-                img5.visible = False
-                img6.visible = True
-                img7.visible = True
-                
+                bouton_click = True
+                clicks.append("C")
             if img6.clique(event.pos):
-                revolver = image("revolver1", "png", 300, 300)
+                revolver = image("revolver2", "png", 300, 300)
                 img_item = image("bouton", "png", 100, 100)
                 choix_tir = 1
                 pistoletX, pistoletY = 810, 500
@@ -244,16 +258,18 @@ while run:
                     p.c += 5
                 objet_utilisable = True
                 couteau_utilise = False
-            
+                bouton_click = False
+                son_du_tir.play()
             if img7.clique(event.pos):
-                revolver = image("revolver2", "png", 300, 300)
+                revolver = image("revolver1", "png", 300, 300)
                 img_item = image("bouton", "png", 100, 100)
                 choix_tir = 2
                 pistoletX, pistoletY = 810, 500
                 tir(p, t, choix_tir)
                 p.c += 5
                 objet_utilisable = True
-            
+                bouton_click = False
+                son_du_tir.play()
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 3:
             for i in range(len(image_objet)):
                 if image_objet[i].clique(event.pos) and round_continue == True:
@@ -274,27 +290,68 @@ while run:
                 
             elif event.key == pygame.K_b:
                 if clicks and clicks[-1] == "A":
-                    revolver = image("revolver1", "png", 1720, 500)
+                    revolver = image("revolver2", "png", 300, 300)
+                    img_item = image("bouton", "png", 100, 100)
+                    choix_tir = 1
+                    pistoletX, pistoletY = 810, 500
+                    if couteau_utilise == True:
+                        for i in range(2):
+                            tir(p, t, choix_tir)
+                            p.c += 5
+                    else:
+                        tir(p, t, choix_tir)
+                        p.c += 5
+                    
+                    objet_utilisable = True
+                    couteau_utilise = False
+                    son_du_tir.play()
                     bouton_click = False
-                    print("bouton b pressé après a")
+                    clicks.append("B")
                 elif clicks and clicks[-1]=="C":
-                    revolver = image("revolver1", "png", 1720, 500)
+                    revolver = image("revolver2", "png", 300, 300)
+                    img_item = image("bouton", "png", 100, 100)
+                    choix_tir = 1
+                    pistoletX, pistoletY = 810, 500
+                    if couteau_utilise == True:
+                        for i in range(2):
+                            tir(p, t, choix_tir)
+                            p.c += 5
+                    else:
+                        tir(p, t, choix_tir)
+                        p.c += 5
+                    objet_utilisable = True
+                    couteau_utilise = False
+                    son_du_tir.play()
                     bouton_click = False
-                    print("bouton b pressé après un clic")
+                    clicks.append("B")
                 else:
-                    print("bouton b pressé mais pas de clicks avant")
+                    pass
                     
             elif event.key == pygame.K_d:
                 if clicks and clicks[-1] == "A":
-                    revolver = image("revolver2", "png", 1720, 500)
+                    revolver = image("revolver1", "png", 300, 300)
+                    img_item = image("bouton", "png", 100, 100)
+                    choix_tir = 2
+                    pistoletX, pistoletY = 810, 500
+                    tir(p, t, choix_tir)
+                    p.c += 5
+                    objet_utilisable = True
+                    son_du_tir.play() 
                     bouton_click = False
-                    print("bouton b pressé après a")
+                    clicks.append("D")
                 elif clicks and clicks[-1]=="C":
-                    revolver = image("revolver2", "png", 1720, 500)
+                    revolver = image("revolver1", "png", 300, 300)
+                    img_item = image("bouton", "png", 100, 100)
+                    choix_tir = 2
+                    pistoletX, pistoletY = 810, 500
+                    tir(p, t, choix_tir)
+                    p.c += 5
+                    objet_utilisable = True
+                    son_du_tir.play() 
                     bouton_click = False
-                    print("bouton b pressé après un clic")
+                    clicks.append("D")
                 else:
-                    print("bouton b pressé mais pas de clicks avant")
+                    pass
 
     screen.blit(BG, (0, 0))
     screen.blit(revolver, (pistoletX, pistoletY))
