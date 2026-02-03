@@ -1,4 +1,4 @@
-<<<<<<<< HEAD:Script_interactivité.py
+#<<<<<<<< HEAD:Script_interactivité.py
 # -*- coding: utf-8 -*-
 
 # ========= IMPORTS =========
@@ -328,7 +328,7 @@ while run:
     clock.tick(60)
 
 pygame.quit()
-========
+#========
 # -*- coding: utf-8 -*-
 
 # ========= IMPORTS =========
@@ -633,4 +633,4 @@ while run:
     clock.tick(60)
 
 pygame.quit()
->>>>>>>> 4617abd9dbb484612a2dd13608375b9c9005aec2:Code_interactivité_Théo (2).py
+#>>>>>>>> 4617abd9dbb484612a2dd13608375b9c9005aec2:Code_interactivité_Théo (2).py
