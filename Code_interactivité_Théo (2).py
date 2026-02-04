@@ -169,9 +169,9 @@ img7.visible = False
 
 BG = image("BG", "png") # background
 revolver = image("revolver0", "png", 300, 300) # pistolet
-vie = image("bouton", "png", 125, 125) # vie
-argent = image("bouton", "png", 270, 125) # argent
-balles = image("bouton", "png", 75, 75) # balles à tirer en face restantes
+vie = image("Vie", "png", 125, 125) # vie
+argent = image("texture d'un billet ( argent )", "png", 270, 125) # argent
+balles = image("balles", "png", 75, 75) # balles à tirer en face restantes
 img_item = image("bouton", "png", 400, 200) # texte utilisation items
 
 obj = None
@@ -379,7 +379,7 @@ while run:
     for i in range(p.v):
         posX = 50
         posX = posX + i*130
-        screen.blit(vie, (posX, 50))
+        screen.blit(vie, (posX, 500))
 
     img1.dessine(screen)
     img2.dessine(screen)
