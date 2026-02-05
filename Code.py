@@ -63,7 +63,7 @@ class tir_control:
         self.vb -= nbr_tirs_vb
         self.bb -= nbr_tirs_bb
         return self.b, self.vb, self.bb
-
+    
 # ========= FONCTIONS =========
 
 def tir(p, t, choix_tir):
@@ -135,7 +135,9 @@ def animation(nb_frames, nom, x=1920, y=1080):
         img = pygame.transform.scale(img, (x, y))
         frames.append(img)
     return frames
-
+def draw_text(text, font, text_col, x, y):
+        img_text = font.render(text, True, text_col)
+        screen.blit(img_text, (x, y))
 
 # ========= VARIABLES =========
 
@@ -185,9 +187,9 @@ round_continue = False
 pistoletX, pistoletY = 1500, 700
 clicks = []
 bouton_click = False
+text_font = pygame.font.SysFont(None, 30, bold=True, italic = True)
 
-
-
+img_texte = draw_text("Hello World", text_font, (255, 0, 255), 1000, 600)
 objet_utilisable = True
 couteau_utilise = False
 
@@ -241,6 +243,7 @@ while run:
             if img3.clique(event.pos):
                 img3.visible = False
                 round_continue = True
+                
                 
             if img5.clique(event.pos) and round_continue == True:
                 bouton_click = True
