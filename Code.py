@@ -188,7 +188,7 @@ round_continue = False
 pistoletX, pistoletY = 1500, 700
 clicks = []
 bouton_click = False
-text_font = pygame.font.SysFont(None, 30, bold=True, italic = True)
+text_font = pygame.font.SysFont("Arial", 30, bold=True, italic = True)
 
 img_texte = draw_text("Hello World", text_font, (255, 0, 255), 1000, 600)
 objet_utilisable = True
