@@ -143,6 +143,7 @@ pygame.init()
 screen = pygame.display.set_mode((1920, 1080))
 clock = pygame.time.Clock()
 run = True
+pygame.mixer.init()
 
 items_possibles = ["cigarette", "loupe", "couteau", "biere"]
 
@@ -192,7 +193,8 @@ objet_utilisable = True
 couteau_utilise = False
 
 son_du_tir = pygame.mixer.Sound("sons/sound_effects/tir_revolver.mp3")
-
+pygame.mixer.music.load("sons/musiques/main.mp3")
+pygame.mixer.music.play(-1)
 # ========= BOUCLE PRINCIPALE =========
 
 while run:
