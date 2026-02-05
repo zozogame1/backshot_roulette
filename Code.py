@@ -1,12 +1,17 @@
 # -*- coding: utf-8 -*-
 
-# ========= IMPORTS =========
+# ========= IMPORTS + INITIALISATIONS =========
 
 import pygame
 import random
 import os
 
+pygame.init()
+pygame.font.init()
+screen = pygame.display.set_mode((1920, 1080))
+clock = pygame.time.Clock()
 
+pygame.mixer.init()
 # ========= CLASSES =========
 
 class ImageBouton:
@@ -135,18 +140,10 @@ def animation(nb_frames, nom, x=1920, y=1080):
         img = pygame.transform.scale(img, (x, y))
         frames.append(img)
     return frames
-def draw_text(text, font, text_col, x, y):
-        img_text = font.render(text, True, text_col)
-        screen.blit(img_text, (x, y))
 
 # ========= VARIABLES =========
 
-pygame.init()
-screen = pygame.display.set_mode((1920, 1080))
-clock = pygame.time.Clock()
 run = True
-pygame.mixer.init()
-
 items_possibles = ["cigarette", "loupe", "couteau", "biere"]
 
 p = Player(items=["couteau", "biere", "loupe", "couteau", "couteau", "biere", "loupe", "biere"])
@@ -190,13 +187,14 @@ clicks = []
 bouton_click = False
 text_font = pygame.font.SysFont("Arial", 30, bold=True, italic = True)
 
-img_texte = draw_text("Hello World", text_font, (255, 0, 255), 1000, 600)
 objet_utilisable = True
 couteau_utilise = False
 
 son_du_tir = pygame.mixer.Sound("sons/sound_effects/tir_revolver.mp3")
 pygame.mixer.music.load("sons/musiques/main.mp3")
 pygame.mixer.music.play(-1)
+font = pygame.font.SysFont("VT323", 50)
+text = font.render("Game Over", True, (255,255,255))
 # ========= BOUCLE PRINCIPALE =========
 
 while run:
@@ -245,7 +243,6 @@ while run:
             if img3.clique(event.pos):
                 img3.visible = False
                 round_continue = True
-                
                 
             if img5.clique(event.pos) and round_continue == True:
                 bouton_click = True
@@ -396,8 +393,7 @@ while run:
                     bouton_click = False
                     clicks.append("D")
                 else:
-                    pass
-                
+                    pass           
     if p.v == 0:
         round_continue = False
         img1.visible = False
@@ -419,12 +415,12 @@ while run:
         img6.visible = False
         img7.visible = False
         img8.visible = True
-        
+      
     screen.blit(BG, (0, 0))
     screen.blit(revolver, (pistoletX, pistoletY))
     screen.blit(argent, (1600, 50))
     screen.blit(img_item, (800, 200))
-                    
+                   
     for i in range(len(image_objet)):
         image_objet[i].dessine(screen)
     
