@@ -379,7 +379,7 @@ while run:
     for i in range(p.v):
         posX = 50
         posX = posX + i*130
-        screen.blit(vie, (posX, 500))
+        screen.blit(vie, (posX, 50))
 
     img1.dessine(screen)
     img2.dessine(screen)
