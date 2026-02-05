@@ -365,8 +365,6 @@ while run:
                     son_du_tir.play()
                     bouton_click = False
                     clicks.append("B")
-                elif round_continue == False:
-                    pass
                     
             elif event.key == pygame.K_d:
                 if clicks and clicks[-1] == "A" and round_continue == True:
@@ -402,8 +400,6 @@ while run:
                     son_du_tir.play() 
                     bouton_click = False
                     clicks.append("D")
-                elif round_continue == False:
-                    pass           
     if p.v == 0:
         round_continue = False
         p.c = p.c//(1/4)
