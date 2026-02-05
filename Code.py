@@ -186,14 +186,7 @@ pistoletX, pistoletY = 1500, 700
 clicks = []
 bouton_click = False
 
-if bouton_click == True:
-    img5.visible = False
-    img6.visible = True
-    img7.visible = True
-elif bouton_click == False:
-    img5.visible = True
-    img6.visible = False
-    img7.visible = False 
+
 
 objet_utilisable = True
 couteau_utilise = False
@@ -406,12 +399,22 @@ while run:
         img2.visible = False
         img3.visible = False
         img4.visible = False
-        img5.visible = True
+        img5.visible = False
         img6.visible = False
         img7.visible = False
         img8.visible = True
         p.c = p.c//(1/4)
-
+    if len(ordre_balles) == 0:
+        round_continue = False
+        img1.visible = False
+        img2.visible = False
+        img3.visible = False
+        img4.visible = False
+        img5.visible = True
+        img6.visible = False
+        img7.visible = False
+        img8.visible = True
+        
     screen.blit(BG, (0, 0))
     screen.blit(revolver, (pistoletX, pistoletY))
     screen.blit(argent, (1600, 50))
