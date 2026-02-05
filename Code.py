@@ -191,7 +191,7 @@ bouton_click = False
 objet_utilisable = True
 couteau_utilise = False
 
-son_du_tir = pygame.mixer.Sound("tir revolver.mp3")
+son_du_tir = pygame.mixer.Sound("sons/sound_effects/tir_revolver.mp3")
 
 # ========= BOUCLE PRINCIPALE =========
 
