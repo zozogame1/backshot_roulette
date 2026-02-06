@@ -194,13 +194,16 @@ text_font = pygame.font.SysFont("Arial", 30, bold=True, italic = True)
 
 objet_utilisable = True
 couteau_utilise = False
-   
+
+# SON
 son_du_tir = pygame.mixer.Sound("sons/sound_effects/tir_revolver.mp3")
 son_mort = pygame.mixer.Sound("sons/sound_effects/scream.mp3")
 pygame.mixer.music.load("sons/musiques/main.mp3")
 pygame.mixer.music.play(-1)
+
+# TEXTE
 font = pygame.font.SysFont("VT323", 50)
-text = font.render("Game Over", True, (255,255,255))
+
 
 
 # ========= BOUCLE PRINCIPALE =========
@@ -419,6 +422,9 @@ while run:
     screen.blit(revolver, (pistoletX, pistoletY))
     screen.blit(argent, (1600, 50))
     screen.blit(img_item, (800, 200))
+    
+    cash = font.render(str(p.c), True, (0, 0, 0))
+    screen.blit(cash, (1705, 95))
                    
     for i in range(len(image_objet)):
         image_objet[i].dessine(screen)
