@@ -78,6 +78,7 @@ def tir(p, t, choix_tir):
             son_du_tir.play()
             if ordre_balles[0] == 1:
                 p.v -= 1
+                son_mort.play()
                 del ordre_balles[0]
             else:
                 t.retirer_balles(0, 1)
@@ -174,8 +175,8 @@ img8.visible = False
 BG = image("bg_2", "png") # background
 revolver = image("revolver0", "png", 300, 300) # pistolet
 vie = image("Vie", "png", 125, 125) # vie
-argent = image("bouton", "png", 270, 125) # argent
-balles = image("bouton", "png", 75, 75) # balles à tirer en face restantes
+argent = image("argent_bg", "png", 270, 125) # argent
+balles = image("balles", "png", 75, 75) # balles à tirer en face restantes
 img_item = image("bouton", "png", 400, 200) # texte utilisation items
 
 obj = None
@@ -190,6 +191,7 @@ objet_utilisable = True
 couteau_utilise = False
    
 son_du_tir = pygame.mixer.Sound("sons/sound_effects/tir_revolver.mp3")
+son_mort = pygame.mixer.Sound("sons/sound_effects/scream.mp3")
 pygame.mixer.music.load("sons/musiques/main.mp3")
 pygame.mixer.music.play(-1)
 font = pygame.font.SysFont("VT323", 50)
@@ -286,6 +288,7 @@ while run:
                 p = Player(items=[], cash=p.c)
                 t = tir_control()
                 ordre_balles = t.ordre_balles()
+                revolver = image("revolver0", "png", 300, 300)
                 print(ordre_balles)
 
                 image_objet = []
