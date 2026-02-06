@@ -171,7 +171,7 @@ img6.visible = False
 img7.visible = False
 img8.visible = False
 
-BG = image("BG", "png") # background
+BG = image("bg_2", "png") # background
 revolver = image("revolver0", "png", 300, 300) # pistolet
 vie = image("Vie", "png", 125, 125) # vie
 argent = image("bouton", "png", 270, 125) # argent
