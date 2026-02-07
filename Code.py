@@ -77,6 +77,7 @@ def tir(choix_tir):
         if choix_tir == 1:
             if ordre_balles[0] == 1:
                 p.v -= 1
+                t.retirer_balles(1, 0)
                 son_mort.play()
                 del ordre_balles[0]
             else:
@@ -159,8 +160,8 @@ print(ordre_balles)
 image_objet = []
 afficher_items(image_objet, p.i)
 
-img1 = ImageBouton("bouton", "png", (760, 500), (300, 100)) # accepter l'utilisation
-img2 = ImageBouton("bouton", "png", (1075, 500), (100, 100)) # refuser l'utilisation
+img1 = ImageBouton("item_oui", "png", (800, 150), (100, 100)) # accepter l'utilisation
+img2 = ImageBouton("item_non", "png", (1000, 150), (100, 100)) # refuser l'utilisation
 img3 = ImageBouton("bouton", "png", (760, 450), (400, 150)) # équivalent d'un bouton "jouer"
 img4 = ImageBouton("bouton", "png", (710, 400), (500, 200)) # bouton inspecter
 img5 = ImageBouton("shoot", "png", (1600, 600), (200, 200)) # bouton pour le tir
@@ -177,17 +178,18 @@ img6.visible = False
 img7.visible = False
 img8.visible = False
 
-BG = image("bg_2", "png") # background
+BG = image("BG", "png") # background
 revolver = image("revolver0", "png", 300, 300) # pistolet
 vie = image("Vie", "png", 125, 125) # vie
 argent = image("argent_bg", "png", 270, 125) # argent
 balles = image("balles", "png", 75, 75) # balles à tirer en face restantes
 img_item = image("bouton", "png", 400, 200) # texte utilisation items
+pendule = image("pendule " + str(t.b), "png", 300, 300) # pendule du nombre de balles
 
 obj = None
 choix_tir = None
 round_continue = False
-pistoletX, pistoletY = 1500, 700
+pistoletX, pistoletY = 830, 700
 clicks = []
 bouton_click = False
 text_font = pygame.font.SysFont("Arial", 30, bold=True, italic = True)
@@ -255,7 +257,7 @@ while run:
                 revolver = image("revolver1", "png", 300, 300)
                 img_item = image("bouton", "png", 100, 100)
                 choix_tir = 1
-                pistoletX, pistoletY = 810, 500
+                pistoletX, pistoletY = 810, 350
                 if couteau_utilise == True:
                     for i in range(2):
                         tir(choix_tir)
@@ -271,7 +273,7 @@ while run:
                 revolver = image("revolver2", "png", 300, 300)
                 img_item = image("bouton", "png", 100, 100)
                 choix_tir = 2
-                pistoletX, pistoletY = 810, 500
+                pistoletX, pistoletY = 810, 350
                 if couteau_utilise == True:
                     for i in range(2):
                         tir(choix_tir)
@@ -298,7 +300,7 @@ while run:
                 
                 obj = None
                 choix_tir = None
-                pistoletX, pistoletY = 1500, 700
+                pistoletX, pistoletY = 830, 700
                 clicks = []
                 bouton_click = False
 
@@ -326,7 +328,7 @@ while run:
                     revolver = image("revolver1", "png", 300, 300)
                     img_item = image("bouton", "png", 100, 100)
                     choix_tir = 1
-                    pistoletX, pistoletY = 810, 500
+                    pistoletX, pistoletY = 810, 350
                     if couteau_utilise == True:
                         for i in range(2):
                             tir(choix_tir)
@@ -344,7 +346,7 @@ while run:
                     revolver = image("revolver1", "png", 300, 300)
                     img_item = image("bouton", "png", 100, 100)
                     choix_tir = 1
-                    pistoletX, pistoletY = 810, 500
+                    pistoletX, pistoletY = 810, 350
                     if couteau_utilise == True:
                         for i in range(2):
                             tir(choix_tir)
@@ -363,7 +365,7 @@ while run:
                     revolver = image("revolver2", "png", 300, 300)
                     img_item = image("bouton", "png", 100, 100)
                     choix_tir = 2
-                    pistoletX, pistoletY = 810, 500
+                    pistoletX, pistoletY = 810, 350
                     if couteau_utilise == True:
                         for i in range(2):
                             tir(choix_tir)
@@ -380,7 +382,7 @@ while run:
                     revolver = image("revolver2", "png", 300, 300)
                     img_item = image("bouton", "png", 100, 100)
                     choix_tir = 2
-                    pistoletX, pistoletY = 810, 500
+                    pistoletX, pistoletY = 810, 350
                     if couteau_utilise == True:
                         for i in range(2):
                             tir(choix_tir)
@@ -425,6 +427,9 @@ while run:
     
     cash = font.render(str(p.c), True, (0, 0, 0))
     screen.blit(cash, (1705, 95))
+    
+    pendule = image("pendule " + str(t.b), "png", 300, 300)
+    screen.blit(pendule, (1200, 500))
                    
     for i in range(len(image_objet)):
         image_objet[i].dessine(screen)
