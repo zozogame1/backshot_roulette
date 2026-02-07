@@ -183,7 +183,7 @@ revolver = image("revolver0", "png", 300, 300) # pistolet
 vie = image("Vie", "png", 125, 125) # vie
 argent = image("argent_bg", "png", 270, 125) # argent
 balles = image("balles", "png", 75, 75) # balles à tirer en face restantes
-img_item = image("bouton", "png", 400, 200) # texte utilisation items
+img_item = image("bouton", "png", 550, 150) # texte utilisation items
 pendule = image("pendule " + str(t.b), "png", 300, 300) # pendule du nombre de balles
 
 obj = None
@@ -231,7 +231,7 @@ while run:
                     if obj.item == "couteau":
                         couteau_utilise = True
                     p.c -= 10
-                    img_item = image(x, "png", 100, 100)
+                    img_item = image(x, "png", 550, 150)
                     objet_utilisable = False
                 afficher_items(image_objet, p.i)
                 img1.visible = False
@@ -255,7 +255,7 @@ while run:
                 
             if img6.clique(event.pos):
                 revolver = image("revolver1", "png", 300, 300)
-                img_item = image("bouton", "png", 100, 100)
+                img_item = image("bouton", "png", 550, 150)
                 choix_tir = 1
                 pistoletX, pistoletY = 810, 350
                 if couteau_utilise == True:
@@ -271,7 +271,7 @@ while run:
                 
             if img7.clique(event.pos):
                 revolver = image("revolver2", "png", 300, 300)
-                img_item = image("bouton", "png", 100, 100)
+                img_item = image("bouton", "png", 550, 150)
                 choix_tir = 2
                 pistoletX, pistoletY = 810, 350
                 if couteau_utilise == True:
@@ -326,7 +326,7 @@ while run:
             elif event.key == pygame.K_b:
                 if clicks and clicks[-1] == "A" and round_continue == True:
                     revolver = image("revolver1", "png", 300, 300)
-                    img_item = image("bouton", "png", 100, 100)
+                    img_item = image("bouton", "png", 550, 150)
                     choix_tir = 1
                     pistoletX, pistoletY = 810, 350
                     if couteau_utilise == True:
@@ -344,7 +344,7 @@ while run:
                     
                 elif clicks and clicks[-1]=="C" and round_continue == True:
                     revolver = image("revolver1", "png", 300, 300)
-                    img_item = image("bouton", "png", 100, 100)
+                    img_item = image("bouton", "png", 550, 150)
                     choix_tir = 1
                     pistoletX, pistoletY = 810, 350
                     if couteau_utilise == True:
@@ -363,7 +363,7 @@ while run:
             elif event.key == pygame.K_d:
                 if clicks and clicks[-1] == "A" and round_continue == True:
                     revolver = image("revolver2", "png", 300, 300)
-                    img_item = image("bouton", "png", 100, 100)
+                    img_item = image("bouton", "png", 550, 150)
                     choix_tir = 2
                     pistoletX, pistoletY = 810, 350
                     if couteau_utilise == True:
@@ -380,7 +380,7 @@ while run:
                     
                 elif clicks and clicks[-1]=="C" and round_continue == True:
                     revolver = image("revolver2", "png", 300, 300)
-                    img_item = image("bouton", "png", 100, 100)
+                    iimg_item = image("bouton", "png", 550, 150)
                     choix_tir = 2
                     pistoletX, pistoletY = 810, 350
                     if couteau_utilise == True:
@@ -423,7 +423,7 @@ while run:
     screen.blit(BG, (0, 0))
     screen.blit(revolver, (pistoletX, pistoletY))
     screen.blit(argent, (1600, 50))
-    screen.blit(img_item, (800, 200))
+    screen.blit(img_item, (685, 30))
     
     cash = font.render(str(p.c), True, (0, 0, 0))
     screen.blit(cash, (1705, 95))
