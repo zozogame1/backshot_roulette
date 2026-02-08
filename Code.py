@@ -101,7 +101,7 @@ def afficher_items(objet, inventaire, posX=430, posY=570, size=(250, 250)):
     
     items_par_ligne = (len(inventaire) + 1) // 2
     espace_x = size[0] + 30
-    espace_y = size[1] + 10
+    espace_y = size[1] + 30
 
     for i, item in enumerate(inventaire):
         ligne = i // items_par_ligne
@@ -117,7 +117,8 @@ def utiliser_item(item):
     if item == "cigarette":
         if p.v < 3 and p.v > -1:
             p.v += 1
-            return "cigarette_item"
+            return "cigarette_item_oui"
+        return "cigarette_item_non"
         
     elif item == "loupe":
         if ordre_balles[0] == 1:
@@ -129,6 +130,7 @@ def utiliser_item(item):
 
     elif item == "biere":
         ordre_balles.pop(0)
+        t.b -= 1
         return "biere_item"
 
 def ajouter_item():
@@ -164,7 +166,7 @@ img1 = ImageBouton("item_oui", "png", (800, 150), (100, 100)) # accepter l'utili
 img2 = ImageBouton("item_non", "png", (1000, 150), (100, 100)) # refuser l'utilisation
 img3 = ImageBouton("bouton", "png", (760, 450), (400, 150)) # équivalent d'un bouton "jouer"
 img4 = ImageBouton("bouton", "png", (710, 400), (500, 200)) # bouton inspecter
-img5 = ImageBouton("shoot", "png", (1600, 600), (200, 200)) # bouton pour le tir
+img5 = ImageBouton("shoot", "png", (1650, 775), (225, 225)) # bouton pour le tir
 img6 = ImageBouton("bouton", "png", (1480, 500), (100, 100)) # tir sur soi
 img7 = ImageBouton("bouton", "png", (1720, 500), (100, 100)) # tir en face
 img8 = ImageBouton("bouton", "png", (760, 250), (400, 150)) # équivalent d'un bouton rejouer
@@ -173,7 +175,7 @@ img1.visible = False
 img2.visible = False
 img3.visible = True
 img4.visible = False
-img5.visible = True
+img5.visible = False
 img6.visible = False
 img7.visible = False
 img8.visible = False
@@ -185,6 +187,7 @@ argent = image("argent_bg", "png", 270, 125) # argent
 balles = image("balles", "png", 75, 75) # balles à tirer en face restantes
 img_item = image("bouton", "png", 550, 150) # texte utilisation items
 pendule = image("pendule " + str(t.b), "png", 300, 300) # pendule du nombre de balles
+noir_bg = image("noir", "png", 1920, 1080)
 
 obj = None
 choix_tir = None
@@ -205,8 +208,8 @@ pygame.mixer.music.play(-1)
 
 # TEXTE
 font = pygame.font.SysFont("VT323", 50)
-
-
+alpha = 255
+direction = 0
 
 # ========= BOUCLE PRINCIPALE =========
 
@@ -227,11 +230,12 @@ while run:
             if img1.clique(event.pos):
                 if p.c >= 10:
                     x = utiliser_item(obj.item)
-                    p.retirer_item(obj.item)
+                    if x != "cigarette_item_non":
+                        p.retirer_item(obj.item)
                     if obj.item == "couteau":
                         couteau_utilise = True
                     p.c -= 10
-                    img_item = image(x, "png", 550, 150)
+                    img_item = image(x, "png", 625, 225)
                     objet_utilisable = False
                 afficher_items(image_objet, p.i)
                 img1.visible = False
@@ -246,7 +250,9 @@ while run:
                 obj = None
 
             if img3.clique(event.pos):
+                direction = -4
                 img3.visible = False
+                img5.visible = True
                 round_continue = True
                 
             if img5.clique(event.pos) and round_continue == True:
@@ -286,6 +292,8 @@ while run:
                 son_du_tir.play()
             
             if img8.clique(event.pos) and round_continue == False:
+                if p.v == 0:
+                    p.c = int(p.c//(1/4))
                 img8.visible = False
                 round_continue = True
                 
@@ -303,6 +311,7 @@ while run:
                 pistoletX, pistoletY = 830, 700
                 clicks = []
                 bouton_click = False
+                direction = -4
 
                 
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 3:
@@ -403,7 +412,8 @@ while run:
         if t.bd > 0:
             img7.visible = True
     elif bouton_click == False:
-        img5.visible = True
+        if img3.visible == False:
+            img5.visible = True
         img6.visible = False
         img7.visible = False
     
@@ -417,13 +427,11 @@ while run:
         img6.visible = False
         img7.visible = False
         img8.visible = True
-        if p.v == 0:
-            p.c = p.c//(1/4)
       
     screen.blit(BG, (0, 0))
     screen.blit(revolver, (pistoletX, pistoletY))
     screen.blit(argent, (1600, 50))
-    screen.blit(img_item, (685, 30))
+    screen.blit(img_item, (647, 30))
     
     cash = font.render(str(p.c), True, (0, 0, 0))
     screen.blit(cash, (1705, 95))
@@ -453,6 +461,19 @@ while run:
         posX = 50
         posX = posX + i*130
         screen.blit(vie, (posX, 50))
+        
+    if img8.visible:
+        direction += 4
+    
+    if alpha < 0:
+        alpha = 0
+    elif alpha > 255:
+        alpha = 255
+        
+    alpha += direction
+    noir_bg.set_alpha(alpha)
+
+    screen.blit(noir_bg, (0, 0))
 
     img1.dessine(screen)
     img2.dessine(screen)
