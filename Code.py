@@ -26,7 +26,7 @@ class ImageBouton:
         return self.visible and self.rect.collidepoint(pos)
 
 class Player:
-    def __init__(self, vie=3, items=[], cash=150):
+    def __init__(self, vie=3, items=[], cash=10):
         self.v = vie
         self.i = items
         self.c = cash
@@ -135,7 +135,9 @@ def utiliser_item(item):
 
 def ajouter_item():
     if len(p.i) < 8:
-        p.nouv_item()
+        x = random.randint(1, 2)
+        if x == 1:
+            p.nouv_item()
 
 def image(nom, ext, x=1920, y=1080):
     img = pygame.image.load(os.path.join("images", f"{nom}.{ext}")).convert_alpha()
@@ -228,13 +230,13 @@ while run:
                     img2.visible = True
             
             if img1.clique(event.pos):
-                if p.c >= 10:
+                if p.c >= 15:
                     x = utiliser_item(obj.item)
                     if x != "cigarette_item_non":
                         p.retirer_item(obj.item)
                     if obj.item == "couteau":
                         couteau_utilise = True
-                    p.c -= 10
+                    p.c -= 15
                     img_item = image(x, "png", 625, 225)
                     objet_utilisable = False
                 afficher_items(image_objet, p.i)
@@ -294,6 +296,8 @@ while run:
             if img8.clique(event.pos) and round_continue == False:
                 if p.v == 0:
                     p.c = int(p.c//(1/4))
+                elif p.v < 10:
+                    p.v = 10
                 img8.visible = False
                 round_continue = True
                 
