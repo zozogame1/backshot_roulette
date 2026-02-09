@@ -167,11 +167,8 @@ img1 = ImageBouton("item_oui", "png", (800, 150), (100, 100)) # accepter l'utili
 img2 = ImageBouton("item_non", "png", (1000, 150), (100, 100)) # refuser l'utilisation
 img3 = ImageBouton("bouton", "png", (760, 450), (400, 150)) # équivalent d'un bouton "jouer"
 img4 = ImageBouton("bouton", "png", (710, 400), (500, 200)) # bouton inspecter
-<<<<<<< HEAD
-img5 = ImageBouton("shoot", "png", (1600, 600), (200, 200)) # bouton pour le tir
-=======
+
 img5 = ImageBouton("shoot", "png", (1650, 775), (225, 225)) # bouton pour le tir
->>>>>>> d74f19e1a732fb7aa75507cff252fc60ecd4e081
 img6 = ImageBouton("bouton", "png", (1480, 500), (100, 100)) # tir sur soi
 img7 = ImageBouton("bouton", "png", (1720, 500), (100, 100)) # tir en face
 img8 = ImageBouton("bouton", "png", (760, 250), (400, 150)) # équivalent d'un bouton rejouer
@@ -213,13 +210,11 @@ pygame.mixer.music.play(-1)
 
 # TEXTE
 font = pygame.font.SysFont("VT323", 50)
-<<<<<<< HEAD
+
 text = font.render("Game Over", True, (255,255,255))
 
-=======
 alpha = 255
 direction = 0
->>>>>>> d74f19e1a732fb7aa75507cff252fc60ecd4e081
 
 # ========= BOUCLE PRINCIPALE =========
 
@@ -276,7 +271,7 @@ while run:
                 pistoletX, pistoletY = 810, 350
                 if couteau_utilise == True:
                     for i in range(2):
-<<<<<<< HEAD
+
                         tir(p, t, choix_tir)
                         son_du_tir.play()
                         p.c += 5
@@ -285,13 +280,12 @@ while run:
                     tir(p, t, choix_tir)
                     p.c += 5
                     p.nouv_item()
-=======
+
                         tir(choix_tir)
                         ajouter_item()
                 else:
                     tir(choix_tir)
                     ajouter_item()
->>>>>>> d74f19e1a732fb7aa75507cff252fc60ecd4e081
                 objet_utilisable = True
                 couteau_utilise = False
                 bouton_click = False
@@ -303,7 +297,6 @@ while run:
                 pistoletX, pistoletY = 810, 350
                 if couteau_utilise == True:
                     for i in range(2):
-<<<<<<< HEAD
                         tir(p, t, choix_tir)
                         son_du_tir.play()
                         p.c += 5
@@ -312,13 +305,11 @@ while run:
                     tir(p, t, choix_tir)
                     p.c += 5
                     p.nouv_item()
-=======
                         tir(choix_tir)
                         ajouter_item()
                 else:
                     tir(choix_tir)
                     ajouter_item()
->>>>>>> d74f19e1a732fb7aa75507cff252fc60ecd4e081
                 objet_utilisable = True
                 bouton_click = False
                 son_du_tir.play()
@@ -372,7 +363,6 @@ while run:
                     pistoletX, pistoletY = 810, 350
                     if couteau_utilise == True:
                         for i in range(2):
-<<<<<<< HEAD
                             tir(p, t, choix_tir)
                             p.c += 5
                             p.nouv_item()
@@ -380,13 +370,11 @@ while run:
                         tir(p, t, choix_tir)
                         p.c += 5
                         p.nouv_item()
-=======
                             tir(choix_tir)
                             ajouter_item()
                     else:
                         tir(choix_tir)
                         ajouter_item()
->>>>>>> d74f19e1a732fb7aa75507cff252fc60ecd4e081
                     objet_utilisable = True
                     couteau_utilise = False
                     son_du_tir.play()
@@ -400,7 +388,6 @@ while run:
                     pistoletX, pistoletY = 810, 350
                     if couteau_utilise == True:
                         for i in range(2):
-<<<<<<< HEAD
                             tir(p, t, choix_tir)
                             p.c += 5
                             p.nouv_item()
@@ -408,13 +395,11 @@ while run:
                         tir(p, t, choix_tir)
                         p.c += 5
                         p.nouv_item()
-=======
                             tir(choix_tir)
                             ajouter_item()
                     else:
                         tir(choix_tir)
                         ajouter_item()
->>>>>>> d74f19e1a732fb7aa75507cff252fc60ecd4e081
                     objet_utilisable = True
                     couteau_utilise = False
                     son_du_tir.play()
@@ -429,7 +414,6 @@ while run:
                     pistoletX, pistoletY = 810, 350
                     if couteau_utilise == True:
                         for i in range(2):
-<<<<<<< HEAD
                             tir(p, t, choix_tir)
                             p.c += 5
                             p.nouv_item()
@@ -437,13 +421,11 @@ while run:
                         tir(p, t, choix_tir)
                         p.c += 5
                         p.nouv_item()
-=======
                             tir(choix_tir)
                             ajouter_item()
                     else:
                         tir(choix_tir)
                         ajouter_item()
->>>>>>> d74f19e1a732fb7aa75507cff252fc60ecd4e081
                     objet_utilisable = True
                     son_du_tir.play() 
                     bouton_click = False
@@ -456,7 +438,6 @@ while run:
                     pistoletX, pistoletY = 810, 350
                     if couteau_utilise == True:
                         for i in range(2):
-<<<<<<< HEAD
                             tir(p, t, choix_tir)
                             p.c += 5
                             p.nouv_item()
@@ -464,13 +445,11 @@ while run:
                         tir(p, t, choix_tir)
                         p.c += 5
                         p.nouv_item()
-=======
                             tir(choix_tir)
                             ajouter_item()
                     else:
                         tir(choix_tir)
                         ajouter_item()
->>>>>>> d74f19e1a732fb7aa75507cff252fc60ecd4e081
                     objet_utilisable = True
                     son_du_tir.play() 
                     bouton_click = False
@@ -481,7 +460,6 @@ while run:
     if bouton_click == True:
         img5.visible = False
         img6.visible = True
-<<<<<<< HEAD
         img7.visible = True
     elif bouton_click == False:
         img5.visible = True
@@ -489,7 +467,7 @@ while run:
         img7.visible = False
     
     if p.v == 0 or len(ordre_balles) == 0:
-=======
+
         if t.bd > 0:
             img7.visible = True
     elif bouton_click == False:
@@ -499,7 +477,6 @@ while run:
         img7.visible = False
     
     if p.v == 0 or ordre_balles == []:
->>>>>>> d74f19e1a732fb7aa75507cff252fc60ecd4e081
         round_continue = False
         img1.visible = False
         img2.visible = False
@@ -509,11 +486,8 @@ while run:
         img6.visible = False
         img7.visible = False
         img8.visible = True
-<<<<<<< HEAD
         if p.v == 0:
             p.c = p.c//(1/4)
-=======
->>>>>>> d74f19e1a732fb7aa75507cff252fc60ecd4e081
       
     screen.blit(BG, (0, 0))
     screen.blit(revolver, (pistoletX, pistoletY))
