@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 
 # ========= IMPORTS + INITIALISATIONS =========
@@ -6,12 +7,7 @@ import pygame
 import random
 import os
 
-pygame.init()
-pygame.font.init()
-screen = pygame.display.set_mode((1920, 1080))
-clock = pygame.time.Clock()
 
-pygame.mixer.init()
 # ========= CLASSES =========
 
 class ImageBouton:
@@ -37,11 +33,16 @@ class Player:
         self.c = cash
 
     def nouv_item(self):
-        self.i.append(random.choice(items_possibles))
-
-    def retirer_item(self, item):
-        if item in self.i:
-            self.i.remove(item)
+        x = random.randint(0, len(items_possibles)-1)
+        return self.i.append(items_possibles[x])
+    
+    def retirer_item(self, a_retirer):
+        x = self.i
+        for i in range(len(x)):
+            if x[i] == a_retirer:
+                del x[i]
+                return x
+        return x
 
 class tir_control:
     def __init__(self):
@@ -68,23 +69,23 @@ class tir_control:
         self.vb -= nbr_tirs_vb
         self.bb -= nbr_tirs_bb
         return self.b, self.vb, self.bb
-
+    
 # ========= FONCTIONS =========
 
 def tir(p, t, choix_tir):
     if len(ordre_balles) != 0:
-
+        
         if choix_tir == 1:
-            #son_du_tir.play()
+            son_du_tir.play()
             if ordre_balles[0] == 1:
                 p.v -= 1
                 del ordre_balles[0]
             else:
                 t.retirer_balles(0, 1)
                 del ordre_balles[0]
-
+        
         elif choix_tir == 2 and t.bd > 0:
-            #son_du_tir.play()
+            son_du_tir.play()
             if ordre_balles[0] == 1:
                 t.retirer_balles(1, 0)
                 t.bd -= 1
@@ -95,7 +96,7 @@ def tir(p, t, choix_tir):
 
 def afficher_items(objet, inventaire, posX=430, posY=570, size=(250, 250)):
     objet.clear()
-
+    
     items_par_ligne = (len(inventaire) + 1) // 2
     espace_x = size[0] + 30
     espace_y = size[1] + 10
@@ -115,7 +116,7 @@ def utiliser_item(p, t, item):
         if p.v < 3 and p.v > -1:
             p.v += 1
             return "cigarette_item"
-
+        
     elif item == "loupe":
         if ordre_balles[0] == 1:
             return "loupe_item_vraie"
@@ -133,20 +134,19 @@ def image(nom, ext, x=1920, y=1080):
     img = pygame.transform.scale(img, (x, y))
     return img
 
-def animation(nb_frames, nom, x=1920, y=1080):
-    frames = []
-    for i in range(1, nb_frames+1):
-        img = pygame.image.load(os.path.join("images", nom, f"{i}.png")).convert_alpha()
-        img = pygame.transform.scale(img, (x, y))
-        frames.append(img)
-    return frames
 
 # ========= VARIABLES =========
 
+pygame.init()
+pygame.font.init()
+pygame.mixer.init()
+screen = pygame.display.set_mode((1920, 1080))
+clock = pygame.time.Clock()
 run = True
+
 items_possibles = ["cigarette", "loupe", "couteau", "biere"]
 
-p = Player(items=["couteau", "biere", "loupe", "couteau", "couteau", "biere", "loupe", "biere"])
+p = Player(items=[])
 t = tir_control()
 ordre_balles = t.ordre_balles()
 print(ordre_balles)
@@ -158,7 +158,7 @@ img1 = ImageBouton("bouton", "png", (760, 500), (300, 100)) # accepter l'utilisa
 img2 = ImageBouton("bouton", "png", (1075, 500), (100, 100)) # refuser l'utilisation
 img3 = ImageBouton("bouton", "png", (760, 450), (400, 150)) # équivalent d'un bouton "jouer"
 img4 = ImageBouton("bouton", "png", (710, 400), (500, 200)) # bouton inspecter
-img5 = ImageBouton("check", "png", (1600, 600), (100, 100)) # bouton pour le tir
+img5 = ImageBouton("shoot", "png", (1600, 600), (200, 200)) # bouton pour le tir
 img6 = ImageBouton("bouton", "png", (1480, 500), (100, 100)) # tir sur soi
 img7 = ImageBouton("bouton", "png", (1720, 500), (100, 100)) # tir en face
 img8 = ImageBouton("bouton", "png", (760, 250), (400, 150)) # équivalent d'un bouton rejouer
@@ -172,7 +172,7 @@ img6.visible = False
 img7.visible = False
 img8.visible = False
 
-BG = image("BG", "png") # background
+BG = image("bg_2", "png") # background
 revolver = image("revolver0", "png", 300, 300) # pistolet
 vie = image("Vie", "png", 125, 125) # vie
 argent = image("bouton", "png", 270, 125) # argent
@@ -189,35 +189,19 @@ text_font = pygame.font.SysFont("Arial", 30, bold=True, italic = True)
 
 objet_utilisable = True
 couteau_utilise = False
-
-#son_du_tir = pygame.mixer.Sound("sons/sound_effects/tir_revolver.mp3")
+   
+son_du_tir = pygame.mixer.Sound("sons/sound_effects/tir_revolver.mp3")
 pygame.mixer.music.load("sons/musiques/main.mp3")
 pygame.mixer.music.play(-1)
 font = pygame.font.SysFont("VT323", 50)
 text = font.render("Game Over", True, (255,255,255))
+
+
 # ========= BOUCLE PRINCIPALE =========
 
 while run:
     screen.fill((255, 255, 255))
-    if bouton_click == True:
-        img5.visible = False
-        img6.visible = True
-        img7.visible = True
-    elif bouton_click == False:
-        img5.visible = True
-        img6.visible = False
-        img7.visible = False
-
-    if round_continue == False:
-        img1.visible = False
-        img2.visible = False
-        img3.visible = False
-        img4.visible = False
-        img5.visible = False
-        img6.visible = False
-        img7.visible = False
-        img8.visible = True
-
+    
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             run = False
@@ -228,7 +212,7 @@ while run:
                     obj = image_objet[i]
                     img1.visible = True
                     img2.visible = True
-
+            
             if img1.clique(event.pos):
                 if p.c >= 10:
                     x = utiliser_item(p, t, obj.item)
@@ -244,7 +228,7 @@ while run:
                 obj = None
                 if x == "manque d'argent":
                     img3.visible = True
-
+                    
             if img2.clique(event.pos):
                 img1.visible = False
                 img2.visible = False
@@ -253,11 +237,11 @@ while run:
             if img3.clique(event.pos):
                 img3.visible = False
                 round_continue = True
-
+                
             if img5.clique(event.pos) and round_continue == True:
                 bouton_click = True
                 clicks.append("C")
-
+                
             if img6.clique(event.pos):
                 revolver = image("revolver1", "png", 300, 300)
                 img_item = image("bouton", "png", 100, 100)
@@ -268,13 +252,15 @@ while run:
                         tir(p, t, choix_tir)
                         son_du_tir.play()
                         p.c += 5
+                        p.nouv_item()
                 else:
                     tir(p, t, choix_tir)
                     p.c += 5
+                    p.nouv_item()
                 objet_utilisable = True
                 couteau_utilise = False
                 bouton_click = False
-
+                
             if img7.clique(event.pos):
                 revolver = image("revolver2", "png", 300, 300)
                 img_item = image("bouton", "png", 100, 100)
@@ -285,50 +271,52 @@ while run:
                         tir(p, t, choix_tir)
                         son_du_tir.play()
                         p.c += 5
+                        p.nouv_item()
                 else:
                     tir(p, t, choix_tir)
                     p.c += 5
+                    p.nouv_item()
                 objet_utilisable = True
                 bouton_click = False
-                #son_du_tir.play()
-
+                son_du_tir.play()
+            
             if img8.clique(event.pos) and round_continue == False:
                 img8.visible = False
                 round_continue = True
-
-                p = Player(items=["couteau", "biere", "loupe", "couteau", "couteau", "biere", "loupe", "biere"], cash=p.c)
+                
+                p = Player(items=[], cash=p.c)
                 t = tir_control()
                 ordre_balles = t.ordre_balles()
                 print(ordre_balles)
 
                 image_objet = []
                 afficher_items(image_objet, p.i)
-
+                
                 obj = None
                 choix_tir = None
                 pistoletX, pistoletY = 1500, 700
                 clicks = []
                 bouton_click = False
 
-
+                
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 3:
             for i in range(len(image_objet)):
                 if image_objet[i].clique(event.pos) and round_continue == True:
                     img4.visible = True
-
+        
         elif event.type == pygame.MOUSEBUTTONUP and event.button == 3:
             for i in range(len(image_objet)):
                 if round_continue == True:
                     img4.visible = False
-
+        
         elif event.type == pygame.KEYDOWN:
             if event.key == pygame.K_ESCAPE:
                 run = False
-
+                
             elif event.key == pygame.K_a:
                 bouton_click = True
                 clicks.append("A")
-
+                
             elif event.key == pygame.K_b:
                 if clicks and clicks[-1] == "A" and round_continue == True:
                     revolver = image("revolver1", "png", 300, 300)
@@ -339,15 +327,17 @@ while run:
                         for i in range(2):
                             tir(p, t, choix_tir)
                             p.c += 5
+                            p.nouv_item()
                     else:
                         tir(p, t, choix_tir)
                         p.c += 5
+                        p.nouv_item()
                     objet_utilisable = True
                     couteau_utilise = False
-                    #son_du_tir.play()
+                    son_du_tir.play()
                     bouton_click = False
                     clicks.append("B")
-
+                    
                 elif clicks and clicks[-1]=="C" and round_continue == True:
                     revolver = image("revolver1", "png", 300, 300)
                     img_item = image("bouton", "png", 100, 100)
@@ -357,15 +347,17 @@ while run:
                         for i in range(2):
                             tir(p, t, choix_tir)
                             p.c += 5
+                            p.nouv_item()
                     else:
                         tir(p, t, choix_tir)
                         p.c += 5
+                        p.nouv_item()
                     objet_utilisable = True
                     couteau_utilise = False
-                    #son_du_tir.play()
+                    son_du_tir.play()
                     bouton_click = False
                     clicks.append("B")
-
+                    
             elif event.key == pygame.K_d:
                 if clicks and clicks[-1] == "A" and round_continue == True:
                     revolver = image("revolver2", "png", 300, 300)
@@ -376,14 +368,16 @@ while run:
                         for i in range(2):
                             tir(p, t, choix_tir)
                             p.c += 5
+                            p.nouv_item()
                     else:
                         tir(p, t, choix_tir)
                         p.c += 5
+                        p.nouv_item()
                     objet_utilisable = True
-                    #son_du_tir.play()
+                    son_du_tir.play() 
                     bouton_click = False
                     clicks.append("D")
-
+                    
                 elif clicks and clicks[-1]=="C" and round_continue == True:
                     revolver = image("revolver2", "png", 300, 300)
                     img_item = image("bouton", "png", 100, 100)
@@ -393,42 +387,63 @@ while run:
                         for i in range(2):
                             tir(p, t, choix_tir)
                             p.c += 5
+                            p.nouv_item()
                     else:
                         tir(p, t, choix_tir)
                         p.c += 5
+                        p.nouv_item()
                     objet_utilisable = True
-                    #son_du_tir.play()
+                    son_du_tir.play() 
                     bouton_click = False
                     clicks.append("D")
-    if p.v == 0:
+    
+    afficher_items(image_objet, p.i)
+    
+    if bouton_click == True:
+        img5.visible = False
+        img6.visible = True
+        img7.visible = True
+    elif bouton_click == False:
+        img5.visible = True
+        img6.visible = False
+        img7.visible = False
+    
+    if p.v == 0 or len(ordre_balles) == 0:
         round_continue = False
-        p.c = p.c//(1/4)
-    if len(ordre_balles) == 0:
-        round_continue = False
-
+        img1.visible = False
+        img2.visible = False
+        img3.visible = False
+        img4.visible = False
+        img5.visible = False
+        img6.visible = False
+        img7.visible = False
+        img8.visible = True
+        if p.v == 0:
+            p.c = p.c//(1/4)
+      
     screen.blit(BG, (0, 0))
     screen.blit(revolver, (pistoletX, pistoletY))
     screen.blit(argent, (1600, 50))
     screen.blit(img_item, (800, 200))
-
+                   
     for i in range(len(image_objet)):
         image_objet[i].dessine(screen)
-
+    
     petite_moitie_bd = t.bd // 2
     grosse_moitie_bd = t.bd - petite_moitie_bd
-
+    
     for i in range(petite_moitie_bd):
         posX = 1700
         posY = 200
         posY = posY + i*85
         screen.blit(balles, (posX, posY))
-
+        
     for i in range(grosse_moitie_bd):
         posX = 1785
         posY = 200
         posY = posY + i*85
         screen.blit(balles, (posX, posY))
-
+        
     for i in range(p.v):
         posX = 50
         posX = posX + i*130
