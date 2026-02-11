@@ -216,8 +216,10 @@ son_du_tir = pygame.mixer.Sound("sons/sound_effects/tir_revolver.mp3")
 son_mort = pygame.mixer.Sound("sons/sound_effects/scream.mp3")
 son_clique_menu = pygame.mixer.Sound("sons/sound_effects/clique_menu.mp3")
 son_ne_pas_utiliser = pygame.mixer.Sound("sons/sound_effects/ne_pas_utiliser.mp3")  
-pygame.mixer.music.load("sons/musiques/main.mp3")
+son_utiliser = pygame.mixer.Sound("sons/sound_effects/utiliser.mp3")
+musique_fond = pygame.mixer.music.load("sons/musiques/main.mp3")
 pygame.mixer.music.play(-1)
+musique_fond.setsound(0.5)
 
 # TEXTE
 font = pygame.font.SysFont("VT323", 50)
@@ -255,6 +257,7 @@ while run:
                 img1.visible = False
                 img2.visible = False
                 obj = None
+                son_utiliser.play()
                 if x == "manque d'argent":
                     img3.visible = True
                     
