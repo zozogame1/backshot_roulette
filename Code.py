@@ -165,13 +165,13 @@ print(ordre_balles)
 image_objet = []
 afficher_items(image_objet, p.i)
 
-img1 = ImageBouton("item_oui", "png", (800, 150), (100, 100)) # accepter l'utilisation
-img2 = ImageBouton("item_non", "png", (1000, 150), (100, 100)) # refuser l'utilisation
+img1 = ImageBouton("item_oui", "png", (700, 50), (150, 150)) # accepter l'utilisation
+img2 = ImageBouton("item_non", "png", (1085, 50), (150, 150)) # refuser l'utilisation
 img3 = ImageBouton("bouton_jouer", "png", (760, 450), (400, 150)) # bouton "jouer"
 img4 = ImageBouton("bouton", "png", (710, 400), (500, 200)) # bouton inspecter
 img5 = ImageBouton("shoot", "png", (1650, 775), (225, 225)) # bouton pour le tir
-img6 = ImageBouton("bouton_self", "png", (1480, 500), (100, 100)) # tir sur soi
-img7 = ImageBouton("bouton_wall", "png", (1720, 500), (100, 100)) # tir en face
+img6 = ImageBouton("bouton", "png", (1480, 500), (100, 100)) # tir sur soi
+img7 = ImageBouton("bouton", "png", (1720, 500), (100, 100)) # tir en face
 img8 = ImageBouton("bouton_rejouer", "png", (760, 450), (400, 150)) # bouton rejouer
 img9 = ImageBouton("bouton_shop", "png", (760, 650), (400, 150)) # bouton boutique
 img10 = ImageBouton("bouton_credits", "png", (760, 850), (400, 150)) # bouton crédits
@@ -356,16 +356,16 @@ while run:
                 
             elif event.key == pygame.K_z:
                 bouton_click = True
-                clicks.append("A")
+                clicks.append("Z")
                 
             elif event.key == pygame.K_d or event.key == pygame.K_q:
-                if event.key == pygame.K_d:
+                if event.key == pygame.K_q:
                     choix_tir = 1
                 else:
                     choix_tir = 2
                     
                 if t.bd > 0 and choix_tir == 2 or choix_tir == 1:
-                    if clicks and clicks[-1] == "A" or clicks[-1]=="C" and round_continue == True:
+                    if clicks and clicks[-1] == "Z" and round_continue == True:
                         revolver = image(skin_revolver + str(choix_tir), "png", 300, 300)
                         img_item = image("bouton", "png", 550, 150)
                         pistoletX, pistoletY = 810, 350
@@ -383,7 +383,7 @@ while run:
                         bouton_click = False
                         
                     if choix_tir == 1:
-                        clicks.append("B")
+                        clicks.append("Q")
                     else:
                         clicks.append("D")
     
@@ -426,7 +426,7 @@ while run:
     screen.blit(cash, (1705, 95))
     
     pendule = image("pendule " + str(t.b), "png", 300, 300)
-    screen.blit(pendule, (1200, 500))
+    screen.blit(pendule, (1300, 500))
                    
     for i in range(len(image_objet)):
         image_objet[i].dessine(screen)
