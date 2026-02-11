@@ -179,16 +179,9 @@ img11 = ImageBouton("boite", "png", (435, 20), (1050, 1050)) # fond boutique / c
 img12 = ImageBouton("item_non", "png", (1400, 50), (100, 100)) # fermer fond boutique / crédits
 img13 = ImageBouton("bouton", "png", (1000, 600), (200, 100)) # bouton achat skin
 
-img1.visible = False
-img2.visible = False
-img4.visible = False
-img5.visible = False
-img6.visible = False
-img7.visible = False
-img8.visible = False
-img11.visible = False
-img12.visible = False
-img13.visible = False
+img_false = [img1, img2, img3, img4, img5, img6, img7, img11, img12, img13]
+for i in range(len(img_false)):
+    img_false[i].visible = False
 
 skin_revolver = "revolver"
 
@@ -217,9 +210,10 @@ son_mort = pygame.mixer.Sound("sons/sound_effects/scream.mp3")
 son_clique_menu = pygame.mixer.Sound("sons/sound_effects/clique_menu.mp3")
 son_ne_pas_utiliser = pygame.mixer.Sound("sons/sound_effects/ne_pas_utiliser.mp3")  
 son_utiliser = pygame.mixer.Sound("sons/sound_effects/utiliser.mp3")
-musique_fond = pygame.mixer.music.load("sons/musiques/main.mp3")
+son_victoire = pygame.mixer.Sound("sons/sound_effects/victoire.mp3")
+pygame.mixer.music.load("sons/musiques/main.mp3")
 pygame.mixer.music.play(-1)
-musique_fond.setsound(0.5)
+
 
 # TEXTE
 font = pygame.font.SysFont("VT323", 50)
@@ -360,11 +354,11 @@ while run:
             if event.key == pygame.K_ESCAPE:
                 run = False
                 
-            elif event.key == pygame.K_z:
+            elif event.key == pygame.K_z and round_continue == True:
                 bouton_click = True
                 clicks.append("Z")
                 
-            elif event.key == pygame.K_d or event.key == pygame.K_q:
+            elif event.key == pygame.K_d or event.key == pygame.K_q and round_continue == True:
                 if event.key == pygame.K_q:
                     choix_tir = 1
                 else:
@@ -409,19 +403,11 @@ while run:
     if p.v == 0 or ordre_balles == []:
         if img8.visible != True:
             round_continue = False
-            img1.visible = False
-            img2.visible = False
-            img3.visible = False
-            img4.visible = False
-            img5.visible = False
-            img6.visible = False
-            img7.visible = False
+            for i in range(len(img_false)):
+                img_false[i].visible = False
             img8.visible = True
             img9.visible = True
             img10.visible = True
-            img11.visible = False
-            img12.visible = False
-            img13.visible = False
       
     screen.blit(BG, (0, 0))
     screen.blit(revolver, (pistoletX, pistoletY))
