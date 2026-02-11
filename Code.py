@@ -167,14 +167,14 @@ afficher_items(image_objet, p.i)
 
 img1 = ImageBouton("item_oui", "png", (800, 150), (100, 100)) # accepter l'utilisation
 img2 = ImageBouton("item_non", "png", (1000, 150), (100, 100)) # refuser l'utilisation
-img3 = ImageBouton("bouton", "png", (760, 450), (400, 150)) # bouton "jouer"
+img3 = ImageBouton("bouton_jouer", "png", (760, 450), (400, 150)) # bouton "jouer"
 img4 = ImageBouton("bouton", "png", (710, 400), (500, 200)) # bouton inspecter
 img5 = ImageBouton("shoot", "png", (1650, 775), (225, 225)) # bouton pour le tir
-img6 = ImageBouton("bouton", "png", (1480, 500), (100, 100)) # tir sur soi
-img7 = ImageBouton("bouton", "png", (1720, 500), (100, 100)) # tir en face
-img8 = ImageBouton("bouton", "png", (760, 450), (400, 150)) # bouton rejouer
-img9 = ImageBouton("bouton", "png", (760, 650), (400, 150)) # bouton boutique
-img10 = ImageBouton("bouton", "png", (760, 850), (400, 150)) # bouton crédits
+img6 = ImageBouton("bouton_self", "png", (1480, 500), (100, 100)) # tir sur soi
+img7 = ImageBouton("bouton_wall", "png", (1720, 500), (100, 100)) # tir en face
+img8 = ImageBouton("bouton_rejouer", "png", (760, 450), (400, 150)) # bouton rejouer
+img9 = ImageBouton("bouton_shop", "png", (760, 650), (400, 150)) # bouton boutique
+img10 = ImageBouton("bouton_credits", "png", (760, 850), (400, 150)) # bouton crédits
 img11 = ImageBouton("boite", "png", (435, 20), (1050, 1050)) # fond boutique / crédits
 img12 = ImageBouton("item_non", "png", (1400, 50), (100, 100)) # fermer fond boutique / crédits
 img13 = ImageBouton("bouton", "png", (1000, 600), (200, 100)) # bouton achat skin
@@ -354,12 +354,12 @@ while run:
             if event.key == pygame.K_ESCAPE:
                 run = False
                 
-            elif event.key == pygame.K_a:
+            elif event.key == pygame.K_z:
                 bouton_click = True
                 clicks.append("A")
                 
-            elif event.key == pygame.K_b or event.key == pygame.K_d:
-                if event.key == pygame.K_b:
+            elif event.key == pygame.K_d or event.key == pygame.K_q:
+                if event.key == pygame.K_d:
                     choix_tir = 1
                 else:
                     choix_tir = 2
