@@ -157,6 +157,8 @@ run = True
 
 items_possibles = ["cigarette", "loupe", "couteau", "biere"]
 
+
+
 p = Player(items=[])
 t = tir_control()
 ordre_balles = t.ordre_balles()
@@ -205,14 +207,21 @@ bouton_click = False
 clicks = []
 
 # SON
+MUSIC_FOND = "sons/musiques/main.mp3"
+VOLUME_FOND = 0.3
+MUSIC_SHOP = "sons/musiques/Shop.mp3"
+VOLUME_SHOP = 0.3
 son_du_tir = pygame.mixer.Sound("sons/sound_effects/tir_revolver.mp3")
 son_mort = pygame.mixer.Sound("sons/sound_effects/scream.mp3")
 son_clique_menu = pygame.mixer.Sound("sons/sound_effects/clique_menu.mp3")
 son_ne_pas_utiliser = pygame.mixer.Sound("sons/sound_effects/ne_pas_utiliser.mp3")  
 son_utiliser = pygame.mixer.Sound("sons/sound_effects/utiliser.mp3")
 son_victoire = pygame.mixer.Sound("sons/sound_effects/victoire.mp3")
-pygame.mixer.music.load("sons/musiques/main.mp3")
+son_defaite = pygame.mixer.Sound("sons/sound_effects/defaite.mp3")
+son_fermer_shop = pygame.mixer.Sound("sons/sound_effects/fermer_shop.mp3")
+pygame.mixer.music.load(MUSIC_FOND)
 pygame.mixer.music.play(-1)
+pygame.mixer.music.set_volume(VOLUME_FOND)
 
 
 # TEXTE
@@ -325,15 +334,27 @@ while run:
                 img12.visible = True
                 img13.visible = True
                 son_clique_menu.play()
+                pygame.mixer.music.stop()
+                pygame.mixer.music.load(MUSIC_SHOP)
+                pygame.mixer.music.play(-1)
+                pygame.mixer.music.set_volume(VOLUME_SHOP)
             if img10.clique(event.pos):
                 img11.visible = True
                 img12.visible = True
                 son_clique_menu.play()
+                pygame.mixer.music.stop()
+                pygame.mixer.music.load(MUSIC_SHOP)
+                pygame.mixer.music.play(-1)
+                pygame.mixer.music.set_volume(VOLUME_SHOP)
             if img12.clique(event.pos):
                 img11.visible = False
                 img12.visible = False
                 img13.visible = False
-            
+                son_fermer_shop.play()
+                pygame.mixer.music.stop()
+                pygame.mixer.music.load(MUSIC_FOND)
+                pygame.mixer.music.play(-1)
+                pygame.mixer.music.set_volume(VOLUME_FOND)
             if img13.clique(event.pos):
                 if p.c >= 30:
                     img13.visible = False
@@ -400,7 +421,7 @@ while run:
         img6.visible = False
         img7.visible = False
     
-    if p.v == 0 or ordre_balles == []:
+    if p.v == 0:
         if img8.visible != True:
             round_continue = False
             for i in range(len(img_false)):
@@ -408,6 +429,7 @@ while run:
             img8.visible = True
             img9.visible = True
             img10.visible = True
+            son_defaite.play()
       
     screen.blit(BG, (0, 0))
     screen.blit(revolver, (pistoletX, pistoletY))
