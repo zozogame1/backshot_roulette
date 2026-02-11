@@ -206,6 +206,7 @@ couteau_utilise = False
 bouton_click = False
 clicks = []
 defaite_played = False
+victoire_played = False
 
 # SON
 MUSIC_FOND = "sons/musiques/main.mp3"
@@ -316,6 +317,7 @@ while run:
                 img10.visible = False
                 round_continue = True
                 defaite_played = False
+                victoire_played = False
                 
                 p = Player(items=[], cash=p.c)
                 t = tir_control()
@@ -437,9 +439,21 @@ while run:
                 defaite_played = True
                 num = random.randint(1, 5)
                 if num == 1:
+                    pygame.mixer.music.set_volume(0.8)
                     son_surprise.play()
+
                 elif num >= 2:
                     son_defaite.play()
+    if ordre_balles == [] and round_continue == True:
+        round_continue = False
+        for i in range(len(img_false)):
+            img_false[i].visible = False
+        img8.visible = True
+        img9.visible = True
+        img10.visible = True
+        if not victoire_played:
+            victoire_played = True
+            son_victoire.play()
             
       
     screen.blit(BG, (0, 0))
