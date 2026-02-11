@@ -205,6 +205,7 @@ objet_utilisable = True
 couteau_utilise = False
 bouton_click = False
 clicks = []
+defaite_played = False
 
 # SON
 MUSIC_FOND = "sons/musiques/main.mp3"
@@ -219,6 +220,7 @@ son_utiliser = pygame.mixer.Sound("sons/sound_effects/utiliser.mp3")
 son_victoire = pygame.mixer.Sound("sons/sound_effects/victoire.mp3")
 son_defaite = pygame.mixer.Sound("sons/sound_effects/defaite.mp3")
 son_fermer_shop = pygame.mixer.Sound("sons/sound_effects/fermer_shop.mp3")
+son_surprise = pygame.mixer.Sound("sons/sound_effects/surprise.mp3")    
 pygame.mixer.music.load(MUSIC_FOND)
 pygame.mixer.music.play(-1)
 pygame.mixer.music.set_volume(VOLUME_FOND)
@@ -313,6 +315,7 @@ while run:
                 img9.visible = False
                 img10.visible = False
                 round_continue = True
+                defaite_played = False
                 
                 p = Player(items=[], cash=p.c)
                 t = tir_control()
@@ -342,16 +345,17 @@ while run:
                 img11.visible = True
                 img12.visible = True
                 son_clique_menu.play()
-                pygame.mixer.music.stop()
-                pygame.mixer.music.load(MUSIC_SHOP)
-                pygame.mixer.music.play(-1)
-                pygame.mixer.music.set_volume(VOLUME_SHOP)
+                
+                
             if img12.clique(event.pos):
                 img11.visible = False
                 img12.visible = False
                 img13.visible = False
                 son_fermer_shop.play()
                 pygame.mixer.music.stop()
+                pygame.mixer.music.load(MUSIC_FOND)
+                pygame.mixer.music.play(-1)
+                pygame.mixer.music.set_volume(VOLUME_FOND)
                 pygame.mixer.music.load(MUSIC_FOND)
                 pygame.mixer.music.play(-1)
                 pygame.mixer.music.set_volume(VOLUME_FOND)
@@ -429,7 +433,14 @@ while run:
             img8.visible = True
             img9.visible = True
             img10.visible = True
-            son_defaite.play()
+            if not defaite_played:
+                defaite_played = True
+                num = random.randint(1, 5)
+                if num == 1:
+                    son_surprise.play()
+                elif num >= 2:
+                    son_defaite.play()
+            
       
     screen.blit(BG, (0, 0))
     screen.blit(revolver, (pistoletX, pistoletY))
