@@ -215,6 +215,7 @@ clicks = []
 son_du_tir = pygame.mixer.Sound("sons/sound_effects/tir_revolver.mp3")
 son_mort = pygame.mixer.Sound("sons/sound_effects/scream.mp3")
 son_clique_menu = pygame.mixer.Sound("sons/sound_effects/clique_menu.mp3")
+son_ne_pas_utiliser = pygame.mixer.Sound("sons/sound_effects/ne_pas_utiliser.mp3")  
 pygame.mixer.music.load("sons/musiques/main.mp3")
 pygame.mixer.music.play(-1)
 
@@ -261,7 +262,7 @@ while run:
                 img1.visible = False
                 img2.visible = False
                 obj = None
-
+                son_ne_pas_utiliser.play()
             if img3.clique(event.pos):
                 direction = -4
                 img3.visible = False
