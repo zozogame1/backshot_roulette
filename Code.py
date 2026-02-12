@@ -316,6 +316,9 @@ while run:
                         p.c += 5
                         p.nouv_item()
 
+                        tir(choix_tir)
+                        ajouter_item()
+                        img_item = image("bouton", "png", 0, 0)
 =======
                         tir(choix_tir)
                         ajouter_item()
@@ -384,6 +387,49 @@ while run:
                 afficher_items(image_objet, p.i)
 
 =======
+                
+                revolver = image(skin_revolver + "0", "png", 300, 300)
+                pistoletX, pistoletY = 830, 700
+                
+                obj = None
+                image_objet = []
+                choix_tir = None
+                bouton_click = False
+                clicks = []
+                direction = -4
+            
+            if img9.clique(event.pos):
+                img11.visible = True
+                img12.visible = True
+                img13.visible = True
+                son_clique_menu.play()
+                pygame.mixer.music.stop()
+                pygame.mixer.music.load(MUSIC_SHOP)
+                pygame.mixer.music.play(-1)
+                pygame.mixer.music.set_volume(VOLUME_SHOP)
+            if img10.clique(event.pos):
+                img11.visible = True
+                img12.visible = True
+                son_clique_menu.play()
+                
+                
+            if img12.clique(event.pos):
+                img11.visible = False
+                img12.visible = False
+                img13.visible = False
+                son_fermer_shop.play()
+                pygame.mixer.music.stop()
+                pygame.mixer.music.load(MUSIC_FOND)
+                pygame.mixer.music.play(-1)
+                pygame.mixer.music.set_volume(VOLUME_FOND)
+                pygame.mixer.music.load(MUSIC_FOND)
+                pygame.mixer.music.play(-1)
+                pygame.mixer.music.set_volume(VOLUME_FOND)
+            if img13.clique(event.pos):
+                if p.c >= 30:
+                    img13.visible = False
+                    skin_revolver = "revolver_skin"
+                    p.c -= 30
                 
                 revolver = image(skin_revolver + "0", "png", 300, 300)
                 pistoletX, pistoletY = 830, 700
@@ -544,6 +590,16 @@ while run:
                         p.c += 5
                         p.nouv_item()
 =======
+                
+            elif event.key == pygame.K_z and round_continue == True:
+                bouton_click = True
+                clicks.append("Z")
+                
+            elif event.key == pygame.K_d or event.key == pygame.K_q and round_continue == True:
+                if event.key == pygame.K_q:
+                    choix_tir = 1
+                else:
+                    choix_tir = 2
                 
             elif event.key == pygame.K_z and round_continue == True:
                 bouton_click = True
