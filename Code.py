@@ -224,10 +224,12 @@ son_utiliser = pygame.mixer.Sound("sons/sound_effects/utiliser.mp3")
 son_victoire = pygame.mixer.Sound("sons/sound_effects/victoire.mp3")
 son_defaite = pygame.mixer.Sound("sons/sound_effects/defaite.mp3")
 son_fermer_shop = pygame.mixer.Sound("sons/sound_effects/fermer_shop.mp3")
-son_surprise = pygame.mixer.Sound("sons/sound_effects/surprise.mp3")    
-pygame.mixer.music.load(MUSIC_FOND)
+son_surprise = pygame.mixer.Sound("sons/sound_effects/surprise.mp3")
+son_couteau = pygame.mixer.Sound("sons/sound_effects/couteau.mp3")    
+son_cigarette = pygame.mixer.Sound("sons/sound_effects/cigarette.mp3")
+pygame.mixer.music.load(MUSIC_MENU)
 pygame.mixer.music.play(-1)
-pygame.mixer.music.set_volume(VOLUME_FOND)
+pygame.mixer.music.set_volume(VOLUME_MENU)
 
 
 # TEXTE
@@ -257,11 +259,14 @@ while run:
                     x = utiliser_item(obj.item)
                     p.c -= 15
                     if x != "cigarette_item_non":
-                        p.retirer_item(obj.item) 
+                        p.retirer_item(obj.item)
+                        son_cigarette.play() 
                     if obj.item == "couteau":
                         couteau_utilise = True
+                        son_couteau.play()
                     img_item = image(x, "png", 625, 225)
                     objet_utilisable = False
+                    
                 afficher_items(image_objet, p.i)
                 img1.visible = False
                 img2.visible = False
@@ -301,6 +306,7 @@ while run:
                         tir(choix_tir)
                         ajouter_item()
                         img_item = image("bouton", "png", 0, 0)
+                    
                 else:
                     tir(choix_tir)
                     ajouter_item()
@@ -329,14 +335,16 @@ while run:
                 
                 revolver = image(skin_revolver + "0", "png", 300, 300)
                 pistoletX, pistoletY = 830, 700
-                
                 obj = None
                 image_objet = []
                 choix_tir = None
                 bouton_click = False
                 clicks = []
                 direction = -4
-            
+                pygame.mixer.music.stop()
+                pygame.mixer.music.load(MUSIC_FOND)
+                pygame.mixer.music.play(-1)
+                pygame.mixer.music.set_volume(VOLUME_FOND)
             if img9.clique(event.pos):
                 img11.visible = True
                 img12.visible = True
@@ -350,7 +358,7 @@ while run:
                 img11.visible = True
                 img12.visible = True
                 son_clique_menu.play()
-                
+                pygame.mixer.music.stop()
                 
             if img12.clique(event.pos):
                 img11.visible = False
@@ -358,12 +366,9 @@ while run:
                 img13.visible = False
                 son_fermer_shop.play()
                 pygame.mixer.music.stop()
-                pygame.mixer.music.load(MUSIC_FOND)
+                pygame.mixer.music.load(MUSIC_MENU)
                 pygame.mixer.music.play(-1)
-                pygame.mixer.music.set_volume(VOLUME_FOND)
-                pygame.mixer.music.load(MUSIC_FOND)
-                pygame.mixer.music.play(-1)
-                pygame.mixer.music.set_volume(VOLUME_FOND)
+                pygame.mixer.music.set_volume(VOLUME_MENU)
             if img13.clique(event.pos):
                 if p.c >= 30:
                     img13.visible = False
@@ -447,6 +452,10 @@ while run:
 
                 elif num >= 2:
                     son_defaite.play()
+            pygame.mixer.music.stop()
+            pygame.mixer.music.load(MUSIC_MENU)
+            pygame.mixer.music.play(-1)
+            pygame.mixer.music.set_volume(VOLUME_MENU)
     if ordre_balles == [] and round_continue == True:
         round_continue = False
         for i in range(len(img_false)):
@@ -457,6 +466,10 @@ while run:
         if not victoire_played:
             victoire_played = True
             son_victoire.play()
+        pygame.mixer.music.stop()
+        pygame.mixer.music.load(MUSIC_MENU)
+        pygame.mixer.music.play(-1)
+        pygame.mixer.music.set_volume(VOLUME_MENU)
             
       
     screen.blit(BG, (0, 0))
