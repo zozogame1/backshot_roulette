@@ -235,7 +235,7 @@ pygame.mixer.music.set_volume(VOLUME_MENU)
 
 
 # TEXTE
-font = pygame.font.SysFont("VT323", 50)
+font = pygame.font.SysFont(None, 50)
 
 alpha = 255
 direction = 0
