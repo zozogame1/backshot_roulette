@@ -303,23 +303,20 @@ while run:
                 bouton_click = False
 
             if img8.clique(event.pos) and round_continue == False:
-                if p.v == 0:
-                    p.c = int(p.c*(1/4))
-                elif p.v < 10:
-                    p.v = 10
+                # if p.v == 0:
+                #     p.c = int(p.c*(1/4))
+                # elif p.v < 10:
+                #     p.v = 10
                 img8.visible = False
                 img9.visible = False
                 img10.visible = False
                 round_continue = True
-
                 p = Player(items=[], cash=p.c)
                 t = tir_control()
                 ordre_balles = t.ordre_balles()
                 print(ordre_balles)
-
                 revolver = image(skin_revolver + "0", "png", 300, 300)
                 pistoletX, pistoletY = 830, 700
-
                 obj = None
                 image_objet = []
                 choix_tir = None
