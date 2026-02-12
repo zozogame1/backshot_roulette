@@ -211,7 +211,7 @@ victoire_played = False
 
 # SON
 MUSIC_FOND = "sons/musiques/main.mp3"
-VOLUME_FOND = 0.3
+VOLUME_FOND = 0.1
 MUSIC_SHOP = "sons/musiques/Shop.mp3"
 VOLUME_SHOP = 0.3
 MUSIC_MENU = "sons/musiques/Menu.mp3"
@@ -225,8 +225,10 @@ son_victoire = pygame.mixer.Sound("sons/sound_effects/victoire.mp3")
 son_defaite = pygame.mixer.Sound("sons/sound_effects/defaite.mp3")
 son_fermer_shop = pygame.mixer.Sound("sons/sound_effects/fermer_shop.mp3")
 son_surprise = pygame.mixer.Sound("sons/sound_effects/surprise.mp3")
-son_couteau = pygame.mixer.Sound("sons/sound_effects/couteau.mp3")    
-son_cigarette = pygame.mixer.Sound("sons/sound_effects/cigarette.mp3")
+son_couteau_item = pygame.mixer.Sound("sons/sound_effects/couteau.mp3")    
+son_cigarette_item_oui = pygame.mixer.Sound("sons/sound_effects/cigarette.mp3")
+son_biere_item = pygame.mixer.Sound("sons/sound_effects/biere.mp3")
+son_loupe_item_vraie, son_loupe_item_blanc = pygame.mixer.Sound("sons/sound_effects/loupe.mp3"), pygame.mixer.Sound("sons/sound_effects/loupe.mp3")
 pygame.mixer.music.load(MUSIC_MENU)
 pygame.mixer.music.play(-1)
 pygame.mixer.music.set_volume(VOLUME_MENU)
@@ -260,20 +262,21 @@ while run:
                     p.c -= 15
                     if x != "cigarette_item_non":
                         p.retirer_item(obj.item)
-                        son_cigarette.play() 
+                        son = globals()[f"son_{x}"]
+                        son.play()
                     if obj.item == "couteau":
                         couteau_utilise = True
-                        son_couteau.play()
+                        son_couteau_item.play()
                     img_item = image(x, "png", 625, 225)
                     objet_utilisable = False
-                    
+                    if x == "manque d'argent":
+                        img3.visible = True
                 afficher_items(image_objet, p.i)
                 img1.visible = False
                 img2.visible = False
                 obj = None
                 son_utiliser.play()
-                if x == "manque d'argent":
-                    img3.visible = True
+                    
                     
             if img2.clique(event.pos):
                 img1.visible = False
