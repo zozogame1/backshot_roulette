@@ -309,10 +309,10 @@ afficher_items(image_objet, p.i)
 img1 = ImageBouton("item_oui", "png", (700, 50), (150, 150))            # accepter l'utilisation
 img2 = ImageBouton("item_non", "png", (1085, 50), (150, 150))           # refuser l'utilisation
 img3 = ImageBouton("bouton_jouer", "png", (760, 450), (400, 150))       # bouton "jouer"
-img4 = ImageBouton("loupe_def", "png", (660, 200), (600, 400))          # bouton inspecter
+img4 = ImageBouton("loupe", "png", (660, 200), (600, 400))          # bouton inspecter
 img5 = ImageBouton("shoot", "png", (1650, 775), (225, 225))             # bouton pour le tir
-img6 = ImageBouton("bouton_tir_joueur", "png", (670, 500), (250, 100))  # tir sur soi
-img7 = ImageBouton("bouton_tir_ennemi", "png", (1010, 500), (250, 100)) # tir en face
+img6 = ImageBouton("bouton_tire_joueur", "png", (670, 500), (250, 100))  # tir sur soi
+img7 = ImageBouton("bouton_tire_ennemi", "png", (1010, 500), (250, 100)) # tir en face
 img8 = ImageBouton("bouton_rejouer", "png", (760, 450), (400, 150))     # bouton rejouer
 img9 = ImageBouton("bouton_shop", "png", (760, 650), (400, 150))        # bouton boutique
 img10 = ImageBouton("bouton_credits", "png", (760, 850), (400, 150))    # bouton crédits
@@ -324,16 +324,16 @@ img14 = ImageBouton("bouton_achat", "png", (825, 300), (250, 100))      # bouton
 img15 = ImageBouton("bouton_achat", "png", (1125, 300), (250, 100))     # bouton achat skin rouge
 img16 = ImageBouton("bouton_achat", "png", (525, 600), (250, 100))      # bouton achat skin violet
 
-img17 = ImageBouton("revolver_bleu0", "png", (500, 50), (300, 300))     # revolver skin vert
-img18 = ImageBouton("revolver_vert0", "png", (800, 50), (300, 300))     # revolver skin bleu
-img19 = ImageBouton("revolver_rouge0", "png", (1100, 50), (300, 300))   # revolver skin rouge
-img20 = ImageBouton("revolver_violet0", "png", (500, 350), (300, 300))  # revolver skin violet
+img17 = ImageBouton("flingue_bleu1", "png", (500, 50), (300, 300))     # revolver skin vert
+img18 = ImageBouton("flingue_vert1", "png", (800, 50), (300, 300))     # revolver skin bleu
+img19 = ImageBouton("flingue_rouge1", "png", (1100, 50), (300, 300))   # revolver skin rouge
+img20 = ImageBouton("flingue_violet1", "png", (500, 350), (300, 300))  # revolver skin violet
 
-img21 = ImageBouton("texte_credits", "png", (500, 150), (800, 800))     # texte des crédits
+#img21 = ImageBouton("texte_credits", "png", (500, 150), (800, 800))     # texte des crédits
 img22 = ImageBouton("victoire", "png", (550, 50), (0, 0))               # texte victoire / défaite
-img23 = ImageBouton("texte_prix", "png", (630, 800), (700, 150))        # texte prix skin
+#img23 = ImageBouton("texte_prix", "png", (630, 800), (700, 150))        # texte prix skin
 
-img_false = [img1, img2, img4, img5, img6, img7, img8, img11, img12, img13, img14, img15, img16, img17, img18, img19, img20, img21, img22, img23]
+img_false = [img1, img2, img4, img5, img6, img7, img8, img11, img12, img13, img14, img15, img16, img17, img18, img19, img20, img22]
 for i in range(len(img_false)):
     img_false[i].visible = False
 
@@ -344,7 +344,7 @@ BG = image("BG", "png")                                     # background
 revolver = image(skin_revolver + "0", "png", 300, 300)      # pistolet
 vie = image("Vie", "png", 125, 125) # vie
 argent_bg = image("argent_bg", "png", 300, 175)             # background argent
-argent = image("argent", "png", 100, 100)
+argent = image("billet", "png", 100, 100)
 balles = image("balles", "png", 75, 75)                     # balles à tirer en face restantes
 img_item = image("bouton", "png", 0, 0)                     # texte utilisation items
 pendule = image("pendule " + str(t.b), "png", 300, 300)     # pendule du nombre de balles
@@ -703,7 +703,7 @@ while run:
         cash = font.render(str(p.c), True, (0, 0, 0))
         screen.blit(cash, (1675, 95))
     
-    k = [img1, img2, img3, img4, img5, img6, img7, img8, img9, img10, img11, img12, img13, img14, img15, img16, img17, img18, img19, img20, img21, img22, img23]
+    k = [img1, img2, img3, img4, img5, img6, img7, img8, img9, img10, img11, img12, img13, img14, img15, img16, img17, img18, img19, img20, img22]
     for i in range(len(k)):
         k[i].dessine(screen)
 
