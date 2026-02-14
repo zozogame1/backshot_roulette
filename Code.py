@@ -6,9 +6,17 @@
 import pygame
 import random
 import os
+import sys
 
 
 # ========= CLASSES =========
+
+def resource_path(relative_path):
+    try:
+        base_path = sys._MEIPASS
+    except Exception:
+        base_path = os.path.abspath(".")
+    return os.path.join(base_path, relative_path)
 
 class ImageBouton:
     """
@@ -32,7 +40,7 @@ class ImageBouton:
             size (tuple): Taille (largeur, hauteur) du bouton.
         """
         self.item = nom
-        chemin = os.path.join("images", f"{nom}.{ext}")
+        chemin = resource_path(os.path.join("images", f"{nom}.{ext}"))
         self.image = pygame.image.load(chemin).convert_alpha()
         self.image = pygame.transform.scale(self.image, size)
         self.rect = self.image.get_rect(topleft=pos)
@@ -129,7 +137,7 @@ class tir_control:
         if self.vb <= 3:
             self.vb = 4
         self.bb = self.b - self.vb
-        self.bd = self.vb # balles à tirer devant restantes
+        self.bd = self.vb
 
     def ordre_balles(self):
         """
@@ -281,7 +289,7 @@ def image(nom, ext, x=1920, y=1080):
     Returns:
         pygame.Surface: L'image chargée et mise à l'échelle.
     """
-    img = pygame.image.load(os.path.join("images", f"{nom}.{ext}")).convert_alpha()
+    img = pygame.image.load(resource_path(os.path.join("images", f"{nom}.{ext}"))).convert_alpha()
     img = pygame.transform.scale(img, (x, y))
     return img
 
@@ -306,32 +314,32 @@ image_objet = []
 afficher_items(image_objet, p.i)
 
 # IMAGE BOUTON
-img1 = ImageBouton("item_oui", "png", (700, 50), (150, 150))            # accepter l'utilisation
-img2 = ImageBouton("item_non", "png", (1085, 50), (150, 150))           # refuser l'utilisation
-img3 = ImageBouton("bouton_jouer", "png", (760, 450), (400, 150))       # bouton "jouer"
-img4 = ImageBouton("loupe_def", "png", (660, 200), (600, 400))          # bouton inspecter
-img5 = ImageBouton("shoot", "png", (1650, 775), (225, 225))             # bouton pour le tir
-img6 = ImageBouton("bouton_tir_joueur", "png", (670, 500), (250, 100))  # tir sur soi
-img7 = ImageBouton("bouton_tir_ennemi", "png", (1010, 500), (250, 100)) # tir en face
-img8 = ImageBouton("bouton_rejouer", "png", (760, 450), (400, 150))     # bouton rejouer
-img9 = ImageBouton("bouton_shop", "png", (760, 650), (400, 150))        # bouton boutique
-img10 = ImageBouton("bouton_credits", "png", (760, 850), (400, 150))    # bouton crédits
-img11 = ImageBouton("boite", "png", (435, 20), (1050, 1050))            # fond boutique / crédits
-img12 = ImageBouton("item_non", "png", (1400, 50), (100, 100))          # fermer fond boutique / crédits
+img1 = ImageBouton("item_oui", "png", (700, 50), (150, 150))
+img2 = ImageBouton("item_non", "png", (1085, 50), (150, 150))
+img3 = ImageBouton("bouton_jouer", "png", (760, 450), (400, 150))
+img4 = ImageBouton("loupe_def", "png", (660, 200), (600, 400))
+img5 = ImageBouton("shoot", "png", (1650, 775), (225, 225))
+img6 = ImageBouton("bouton_tir_joueur", "png", (670, 500), (250, 100))
+img7 = ImageBouton("bouton_tir_ennemi", "png", (1010, 500), (250, 100))
+img8 = ImageBouton("bouton_rejouer", "png", (760, 450), (400, 150))
+img9 = ImageBouton("bouton_shop", "png", (760, 650), (400, 150))
+img10 = ImageBouton("bouton_credits", "png", (760, 850), (400, 150))
+img11 = ImageBouton("boite", "png", (435, 20), (1050, 1050))
+img12 = ImageBouton("item_non", "png", (1400, 50), (100, 100))
 
-img13 = ImageBouton("bouton_achat", "png", (525, 300), (250, 100))      # bouton achat skin bleu
-img14 = ImageBouton("bouton_achat", "png", (825, 300), (250, 100))      # bouton achat skin vert
-img15 = ImageBouton("bouton_achat", "png", (1125, 300), (250, 100))     # bouton achat skin rouge
-img16 = ImageBouton("bouton_achat", "png", (525, 600), (250, 100))      # bouton achat skin violet
+img13 = ImageBouton("bouton_achat", "png", (525, 300), (250, 100))
+img14 = ImageBouton("bouton_achat", "png", (825, 300), (250, 100))
+img15 = ImageBouton("bouton_achat", "png", (1125, 300), (250, 100))
+img16 = ImageBouton("bouton_achat", "png", (525, 600), (250, 100))
 
-img17 = ImageBouton("revolver_bleu0", "png", (500, 50), (300, 300))     # revolver skin vert
-img18 = ImageBouton("revolver_vert0", "png", (800, 50), (300, 300))     # revolver skin bleu
-img19 = ImageBouton("revolver_rouge0", "png", (1100, 50), (300, 300))   # revolver skin rouge
-img20 = ImageBouton("revolver_violet0", "png", (500, 350), (300, 300))  # revolver skin violet
+img17 = ImageBouton("revolver_bleu0", "png", (500, 50), (300, 300))
+img18 = ImageBouton("revolver_vert0", "png", (800, 50), (300, 300))
+img19 = ImageBouton("revolver_rouge0", "png", (1100, 50), (300, 300))
+img20 = ImageBouton("revolver_violet0", "png", (500, 350), (300, 300))
 
-img21 = ImageBouton("texte_credits", "png", (500, 150), (800, 800))     # texte des crédits
-img22 = ImageBouton("victoire", "png", (550, 50), (0, 0))               # texte victoire / défaite
-img23 = ImageBouton("texte_prix", "png", (630, 800), (700, 150))        # texte prix skin
+img21 = ImageBouton("texte_credits", "png", (500, 150), (800, 800))
+img22 = ImageBouton("victoire", "png", (550, 50), (0, 0))
+img23 = ImageBouton("texte_prix", "png", (630, 800), (700, 150))
 
 img_false = [img1, img2, img4, img5, img6, img7, img8, img11, img12, img13, img14, img15, img16, img17, img18, img19, img20, img21, img22, img23]
 for i in range(len(img_false)):
@@ -340,14 +348,14 @@ for i in range(len(img_false)):
 skin_revolver = "revolver"
 
 # IMAGE
-BG = image("BG", "png")                                     # background
-revolver = image(skin_revolver + "0", "png", 300, 300)      # pistolet
-vie = image("Vie", "png", 125, 125) # vie
-argent_bg = image("argent_bg", "png", 300, 175)             # background argent
+BG = image("BG", "png")
+revolver = image(skin_revolver + "0", "png", 300, 300)
+vie = image("Vie", "png", 125, 125)
+argent_bg = image("argent_bg", "png", 300, 175)
 argent = image("argent", "png", 100, 100)
-balles = image("balles", "png", 75, 75)                     # balles à tirer en face restantes
-img_item = image("noir", "png", 0, 0)                     # texte utilisation items
-pendule = image("pendule " + str(t.b), "png", 300, 300)     # pendule du nombre de balles
+balles = image("balles", "png", 75, 75)
+img_item = image("noir", "png", 0, 0)
+pendule = image("pendule " + str(t.b), "png", 300, 300)
 noir_bg = image("noir", "png")
 
 pistoletX, pistoletY = 830, 700
@@ -364,25 +372,25 @@ victoire_played = False
 jouer_ou_rejouer = "jouer"
 
 # SON
-MUSIC_FOND = "sons/musiques/main.mp3"
+MUSIC_FOND = resource_path("sons/musiques/main.mp3")
 VOLUME_FOND = 0.1
-MUSIC_SHOP = "sons/musiques/Shop.mp3"
+MUSIC_SHOP = resource_path("sons/musiques/Shop.mp3")
 VOLUME_SHOP = 0.3
-MUSIC_MENU = "sons/musiques/Menu.mp3"
+MUSIC_MENU = resource_path("sons/musiques/Menu.mp3")
 VOLUME_MENU = 0.3
-son_du_tir = pygame.mixer.Sound("sons/sound_effects/tir_revolver.mp3")
-son_mort = pygame.mixer.Sound("sons/sound_effects/scream.mp3")
-son_clique_menu = pygame.mixer.Sound("sons/sound_effects/clique_menu.mp3")
-son_ne_pas_utiliser = pygame.mixer.Sound("sons/sound_effects/ne_pas_utiliser.mp3")  
-son_utiliser = pygame.mixer.Sound("sons/sound_effects/utiliser.mp3")
-son_victoire = pygame.mixer.Sound("sons/sound_effects/victoire.mp3")
-son_defaite = pygame.mixer.Sound("sons/sound_effects/defaite.mp3")
-son_fermer_shop = pygame.mixer.Sound("sons/sound_effects/fermer_shop.mp3")
-son_surprise = pygame.mixer.Sound("sons/sound_effects/surprise.mp3")
-son_couteau_item = pygame.mixer.Sound("sons/sound_effects/couteau.mp3")    
-son_cigarette_item_oui = pygame.mixer.Sound("sons/sound_effects/cigarette.mp3")
-son_biere_item = pygame.mixer.Sound("sons/sound_effects/biere.mp3")
-son_loupe_item_vraie, son_loupe_item_blanc = pygame.mixer.Sound("sons/sound_effects/loupe.mp3"), pygame.mixer.Sound("sons/sound_effects/loupe.mp3")
+son_du_tir = pygame.mixer.Sound(resource_path("sons/sound_effects/tir_revolver.mp3"))
+son_mort = pygame.mixer.Sound(resource_path("sons/sound_effects/scream.mp3"))
+son_clique_menu = pygame.mixer.Sound(resource_path("sons/sound_effects/clique_menu.mp3"))
+son_ne_pas_utiliser = pygame.mixer.Sound(resource_path("sons/sound_effects/ne_pas_utiliser.mp3"))
+son_utiliser = pygame.mixer.Sound(resource_path("sons/sound_effects/utiliser.mp3"))
+son_victoire = pygame.mixer.Sound(resource_path("sons/sound_effects/victoire.mp3"))
+son_defaite = pygame.mixer.Sound(resource_path("sons/sound_effects/defaite.mp3"))
+son_fermer_shop = pygame.mixer.Sound(resource_path("sons/sound_effects/fermer_shop.mp3"))
+son_surprise = pygame.mixer.Sound(resource_path("sons/sound_effects/surprise.mp3"))
+son_couteau_item = pygame.mixer.Sound(resource_path("sons/sound_effects/couteau.mp3"))
+son_cigarette_item_oui = pygame.mixer.Sound(resource_path("sons/sound_effects/cigarette.mp3"))
+son_biere_item = pygame.mixer.Sound(resource_path("sons/sound_effects/biere.mp3"))
+son_loupe_item_vraie, son_loupe_item_blanc = pygame.mixer.Sound(resource_path("sons/sound_effects/loupe.mp3")), pygame.mixer.Sound(resource_path("sons/sound_effects/loupe.mp3"))
 pygame.mixer.music.load(MUSIC_MENU)
 pygame.mixer.music.play(-1)
 pygame.mixer.music.set_volume(VOLUME_MENU)
