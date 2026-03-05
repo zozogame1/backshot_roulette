@@ -3,3 +3,5 @@ Projet NSI Terminale, groupe de 5:
  - Maître de projet: Mathis G-B
  - design du jeu: Aelig :]  et Jean-Baptiste ( HUD interactif et autre ) 
  - code du jeu: Théo, Axel
+
+-- For those who came from the public link, this is a highschool project --
