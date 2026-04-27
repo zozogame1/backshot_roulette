@@ -1,1 +1,4 @@
-pyinstaller --onefile --noconsole --icon="icone.ico" --add-data "images;images" --add-data "sons;sons" Code.py
+pyinstaller --onefile --noconsole --icon=icone.ico \
+--add-data "images:images" \
+--add-data "sons:sons" \
+Code.py
