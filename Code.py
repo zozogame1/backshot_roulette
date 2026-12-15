@@ -17,8 +17,10 @@ def resource_path(relative_path):
     except Exception:
         base_path = os.path.abspath(".")
     return os.path.join(base_path, relative_path)
+#merci ChatGPT
 
-class ImageBouton:
+
+class ImageBouton: #apparemnt on a besoins de ça
     """
     Représente un bouton ou une image interactive dans le jeu.
 
@@ -69,7 +71,7 @@ class ImageBouton:
         return self.visible and self.rect.collidepoint(pos)
 
 
-class Player:
+class Player:#un peu important
     """
     Représente le joueur avec ses vies, son argent et ses items.
 
@@ -314,6 +316,9 @@ image_objet = []
 afficher_items(image_objet, p.i)
 
 # IMAGE BOUTON
+
+#Que dieu nous pardonnes pour ce qu'on est sur le point de faire
+
 img1 = ImageBouton("item_oui", "png", (700, 50), (150, 150))
 img2 = ImageBouton("item_non", "png", (1085, 50), (150, 150))
 img3 = ImageBouton("bouton_jouer", "png", (760, 450), (400, 150))
@@ -403,10 +408,12 @@ font = pygame.font.SysFont(None, 50)
 alpha = 255
 direction = 0
 
-
+#Pourquoi c'est passé... POURQUOI ON A EU TOUS LA MÊME NOTE
 # ========= BOUCLE PRINCIPALE =========
 
-while run:
+while run: #Elle va jusqu'au centre de la Terre
+#On parle beaucoup de Yandere Dev et son code, on a rigolé dessus
+#mais on a fait la même ici. On merrite le jugement aussi
     screen.fill((255, 255, 255))
     
     for event in pygame.event.get():
@@ -434,7 +441,7 @@ while run:
                     objet_utilisable = False
                     img_item = image(x, "png", 625, 225)
                 else:
-                    x = "manque_argent"
+                    x = "manque_argent"#cheh
                     img_item = image(x, "png", 625, 250)
                 afficher_items(image_objet, p.i)
                 img1.visible = False
